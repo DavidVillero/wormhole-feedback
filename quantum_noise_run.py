@@ -12,6 +12,11 @@ M = M_eff b c^2/G, rate lam_r = lam c/b, hbar = 1:   q0 = sqrt(hbar/(M lam_r)) =
     which is (growing - decaying)/2 and so changes the velocity without the position; it satisfies
     the constraints to linear order.
 
+Noise starts only after the controller's first decision: the filter seeds its drift estimate from the first
+reading, and seeding it with a back-action kick leaves a start-up error that takes 70-250 b to decay (found in
+review).  Twins must have the same T and grid.  ell = 1e-7 is the linear regime; at larger ell the pulses'
+own negative energy inflates the throat in proportion to ell^2.
+
 Because the throat dynamics are linear at these amplitudes, each noisy run is paired with a
 noise-free twin and the jitter is their difference, which removes the grid's own steady offset.
 
@@ -68,7 +73,7 @@ class QuantumLQG(LQG):
     def decide(self, t, hist):
         # noisy radius reading; the rate reading is ignored by the filter (infinite assumed noise)
         tm = t - self.m['d']
-        if tm >= self.tm_on:
+        if tm >= self.tm_on and self.launch:   # noise starts after the first decision (clean start)
             i = min(int(round(tm/OUT_DT)), len(hist['t']) - 1)
             key = round(hist['t'][i], 6)
             if not hasattr(self, '_ynoise'):
@@ -84,7 +89,7 @@ class QuantumLQG(LQG):
         return super().decide(t, hist)
 
     def __call__(self, t, x, U, hist):
-        if self.sig_v > 0 and t >= self.tm_on:
+        if self.sig_v > 0 and self.launch:   # back-action starts after the first decision (clean start)
             dv = self.rng.normal()*self.sig_v
             U[4:8] += dv*self.kick
             self.noise_log.append((t, dv))
@@ -110,6 +115,6 @@ if __name__ == '__main__':
     tag = 'ell%g_k%g_s%d_v%g_T%g%s%s%s%s' % (ell, kt, seed, vr, T, os.environ.get('QN_ONLY', ''), ('_wr' + os.environ['WH_WR']) if 'WH_WR' in os.environ else '',
                                          ('_cap' + os.environ['QN_CAP']) if 'QN_CAP' in os.environ else '', TAG)
     L = np.array(ctl.launch) if ctl.launch else np.zeros((0, 2))
-    np.savez('runs/qnoise_%s.npz' % tag, t=h['t'], R0=h['R0'], H=h['H'], outcome=r['outcome'], lifetime=r['lifetime'],
+    np.savez(os.environ.get('QN_DIR', 'runs') + '/qnoise_%s.npz' % tag, t=h['t'], R0=h['R0'], H=h['H'], outcome=r['outcome'], lifetime=r['lifetime'],
              launch_t=L[:, 0], launch_a=L[:, 1], a_max=ctl.a_max, sat=ctl.sat)
     print(tag, r['outcome'], r['lifetime'], 'saturated', ctl.sat, 'a_max %.2e' % ctl.a_max, 'rms pulse %.2e' % (L[:, 1].std() if len(L) else 0), 'max H %.1e' % np.nanmax(h['H']))
