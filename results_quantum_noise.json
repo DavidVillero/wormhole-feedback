@@ -1,0 +1,51 @@
+{
+ "units": "q0 = l_P/sqrt(M_eff lam) = 2.06 l_P; ell = l_P/b = 1e-6 (linear regime, checked against 1e-5)",
+ "formula_floor_q0": 4.26,
+ "fast_jitter_q0": {
+  "k0.2": 17.4,
+  "k0.73": 12.8,
+  "k2.5": 18.3,
+  "note": "best measurement strength in the full solver matches the formula optimum 0.73"
+ },
+ "noise_sources": {
+  "kick_only": {
+   "fast": 9.6,
+   "slow_range": 784
+  },
+  "sensor_only": {
+   "fast": 7.8,
+   "slow_range": 207
+  }
+ },
+ "slow_wander": "throat size random-walks with the default tuning (rms change 29,41,59,102 q0 over 5,10,20,40 b); a stiff size penalty (WH_WR=100) bounds it (41,65,67,70) at the cost of faster jitter",
+ "total_wobble_q0": {
+  "WR1_coarse_s0": 156,
+  "WR100_coarse_s1": 154,
+  "WR100_fine_dx0.0125_s1": 142,
+  "WR100_coarse_s2": 126
+ },
+ "total_wobble_planck": "~140 q0 = ~290 l_P",
+ "fast_jitter_WR100_q0": {
+  "coarse_s1": 19.4,
+  "fine_s1": 19.5,
+  "coarse_s2": 18.5
+ },
+ "controller_pulse_rms_per_ell": 110,
+ "fuel_cap_run": "QN_CAP=1, ell=1e-6: cap 2.3e-12, collapse at t=21.5 (noise on at 10); uncapped twin alive to 100",
+ "fuel_cap_crossing": "needed pulse ~110 ell (rms) vs allowed 2.34 ell^2 -> controller pulses fundable only for b <~ 0.01 l_P",
+ "walls_planck": {
+  "fuel_background": [
+   5.4,
+   49
+  ],
+  "fuel_pulses": 0.01,
+  "measurement_formula": [
+   88,
+   880
+  ],
+  "measurement_simulated": [
+   2900,
+   29000
+  ]
+ }
+}

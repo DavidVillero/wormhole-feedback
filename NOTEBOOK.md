@@ -579,3 +579,23 @@ Figure: `article/fig_piece2_limits.png` (`piece2_figures.py`). Numbers: `results
 - The detector reads the normal field's flux directly. A detector that only sees geometry would need a different calibration.
 - The odd (drifting) sector is tracked, not controlled. A controller that also holds the throat in place would need one-sided actuation.
 - The far-side Misner-Sharp mass is not a usable transfer measure here: each actuator pulse re-solves the constraints outward to the boundary, so the far-field mass also records the actuator's own bookkeeping (~0.1 over a run). Energy fractions are used instead.
+
+## Stage 4 (Piece 3): quantum fuel and quantum measurement
+
+Question: if the negative energy must come from quantum fields and the throat must be measured
+quantum-mechanically, is there any throat size the controller can still hold?
+
+- `quantum_walls.py`: formula limits. Fuel (Ford–Roman, flat space, Lorentzian sampling f b): b <= 0.49 l_P/f^2,
+  5.4 l_P at the pulse width f = 0.3. Measurement (Doherty–Jacobs quantum LQG on the throat mode, M_eff = 0.20,
+  dead time 1.25 b): wobble 8.8 l_P whatever the size.
+- `quantum_noise_run.py`: the Part 1 LQG controller in the full solver with measurement noise and back-action
+  kicks (derivative part of the unstable mode), each run paired with a noise-free twin. Linear (1e-6 vs 1e-5).
+  Best measurement strength 0.73, as the formula predicts. Fast jitter 13–19 q0 (formula floor 4.3). New: the
+  throat size wanders slowly; it random-walks with the default tuning and is bounded by a stiff size penalty.
+  Total wobble ~140 q0 = ~290 l_P, same at half the grid spacing and across seeds.
+- Fuel cap (QN_CAP): the allowed pulse (2.3 ell^2) is far below what the noise demands (~110 ell); the capped
+  controller loses the wormhole within ~11 b of switching on.
+- Figure: `article/fig_piece3_walls.png`. Results: `results_quantum_walls.json`, `results_quantum_noise.json`.
+- Independent review (Fable): agrees on both limits and that the window is closed; main caveats are that a classical
+  phantom field obeys no quantum inequality (we assume real quantum fuel), the static background is the binding
+  fuel constraint, M_eff is approximate, and Shinkai & Hayward (2002) is prior art for tuned ghost-pulse maintenance.

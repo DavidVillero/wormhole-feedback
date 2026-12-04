@@ -100,8 +100,16 @@ if __name__ == '__main__':
     bal = json.load(open('runs/balance_log%s.json' % TAG))
     x = grid(DX, T + 1.0 + 16.0)
     ctl = QuantumLQG(m, g, x, ell, kt, seed)
+    if 'QN_CAP' in os.environ:
+        # fuel cap from the quantum inequality: pulse density alpha = 12.6 a (interference term, w = 0.3,
+        # d = 1; Fable review) must satisfy alpha <= (sqrt(3/(4 pi))/w^2)^2 ell^2, i.e. a <= 2.34 ell^2,
+        # times an optional fudge factor QN_CAP for the uncertain QI constant
+        ctl.a_max = float(os.environ['QN_CAP'])*(math.sqrt(3/(4*math.pi))/0.3**2)**2*ell**2/12.6
     r = evolve(x, initial_state(x, s_amp=0.5*(bal['lo'] + bal['hi'])), T, out_dt=OUT_DT, controller=ctl, ctrl_dt=DT)
     h = r['hist']
-    tag = 'ell%g_k%g_s%d_v%g_T%g%s' % (ell, kt, seed, vr, T, os.environ.get('QN_ONLY', ''))
-    np.savez('runs/qnoise_%s.npz' % tag, t=h['t'], R0=h['R0'], H=h['H'], outcome=r['outcome'], lifetime=r['lifetime'])
-    print(tag, r['outcome'], r['lifetime'], 'saturated', ctl.sat, 'max H %.1e' % np.nanmax(h['H']))
+    tag = 'ell%g_k%g_s%d_v%g_T%g%s%s%s%s' % (ell, kt, seed, vr, T, os.environ.get('QN_ONLY', ''), ('_wr' + os.environ['WH_WR']) if 'WH_WR' in os.environ else '',
+                                         ('_cap' + os.environ['QN_CAP']) if 'QN_CAP' in os.environ else '', TAG)
+    L = np.array(ctl.launch) if ctl.launch else np.zeros((0, 2))
+    np.savez('runs/qnoise_%s.npz' % tag, t=h['t'], R0=h['R0'], H=h['H'], outcome=r['outcome'], lifetime=r['lifetime'],
+             launch_t=L[:, 0], launch_a=L[:, 1], a_max=ctl.a_max, sat=ctl.sat)
+    print(tag, r['outcome'], r['lifetime'], 'saturated', ctl.sat, 'a_max %.2e' % ctl.a_max, 'rms pulse %.2e' % (L[:, 1].std() if len(L) else 0), 'max H %.1e' % np.nanmax(h['H']))
