@@ -5,7 +5,7 @@
   const COL = {};
   ['fg', 'muted', 'phantom', 'matter', 'grid', 'ok', 'crit', 'line', 'bg', 'violet', 'warn'].forEach((k) => { COL[k] = css.getPropertyValue('--' + k).trim(); });
   const DISTS = LIVE.distances.map((D) => D.d);
-  const S = { d: 1, controlOn: true, eps: 0, speed: 1, paused: false, mag: Math.pow(10, 1.5), kick: Math.pow(10, -3.5),
+  const S = { bP: 1e5, d: 1, controlOn: true, eps: 0, speed: 1, paused: false, mag: Math.pow(10, 1.5), kick: Math.pow(10, -3.5),
               f: null, hr: [], hu: [], hd: [], tLast: 0, nPulses: 0, kicks: [], travMass: Math.pow(10, -2.3), detector: true,
               pv: 0.8, pb: 0.6, shell: false, auto: true, yaw: 0.62, pitch: 0, trails: {} };
   const HN = 600;                  // strip-chart samples (one per 0.05 time units = 30 time units)
@@ -280,6 +280,7 @@
   }
 
   // ---------- readouts and controls ----------
+  const big = (v) => { const e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e); return v < 1e4 ? Math.round(v).toLocaleString() : (Math.abs(m - 1) < 0.05 ? '' : m.toFixed(1) + ' × ') + '10' + String(e).split('').map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''); };
   const pct = (v, dg) => (v * 100).toFixed(dg === undefined ? (Math.abs(v) < 0.01 ? 2 : 1) : dg) + '%';
   const fmt = (v) => (Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(1) : v.toFixed(4));
   function paintStatic() {
@@ -297,6 +298,7 @@
     $('trav-out').textContent = S.travMass.toFixed(4) + ' throat radii';
     $('det-on').setAttribute('aria-pressed', String(S.detector)); $('det-off').setAttribute('aria-pressed', String(!S.detector));
     $('pv-out').textContent = Math.round(S.pv * 100) + '% of light speed';
+    $('qb-out').textContent = big(S.bP) + ' Planck lengths';
     $('pb-out').textContent = S.pb.toFixed(2) + (S.pb < 1 ? ' (inside the mouth)' : ' (outside the mouth)');
     $('shell-on').setAttribute('aria-pressed', String(S.shell)); $('shell-off').setAttribute('aria-pressed', String(!S.shell));
     $('speed-out').textContent = S.speed.toFixed(1) + ' time units/s';
@@ -311,17 +313,22 @@
     const dr = f.R0 - 1;
     $('ro-r').textContent = Math.abs(dr) < 1e-3 ? '1 ' + (dr >= 0 ? '+ ' : '− ') + Math.abs(dr).toExponential(1) : f.R0.toFixed(4);
     $('ro-lapse').textContent = 'clock rate there ×' + f.lapse.toFixed(3);
-    const tr = f.transit || null, kind = !tr ? 'sym' : (S.tab === 'probe' ? 'probe' : 'trav');
+    const tr = f.transit || null, qn = f.quantum || null, kind = qn ? 'quant' : !tr ? 'sym' : (S.tab === 'probe' ? 'probe' : 'trav');
     if (S.kind !== kind) {
       S.kind = kind;
-      $('ro-m-lab').textContent = { sym: 'Mass seen from far away', trav: 'Came out the far side', probe: 'Latest probe' }[kind];
+      $('ro-m-lab').textContent = { sym: 'Mass seen from far away', trav: 'Came out the far side', probe: 'Latest probe', quant: 'Throat wobble' }[kind];
       $('kick-m').disabled = $('kick-p').disabled = !!tr; $('leg-det').hidden = !tr; $('leg-probe').hidden = kind !== 'probe';
       $('c-u-cap').textContent = tr ? 'Bars: field amplitude of each pulse (up opens, down shuts, logarithmic). Violet line: matter passing the detector.' : 'Field amplitude of each pulse. Up opens, down shuts. Logarithmic.';
       $('c-p-title').textContent = kind === 'probe' ? 'Probe energy' : 'Inside the spacetime now';
       $('c-p-cap').textContent = kind === 'probe' ? 'Grey hill: the energy a body needs to be at each point, given how far off-centre the probe was aimed. Line: the energy the probe has, in units of its rest energy.' : tr ? 'Fields on both sides of the throat; the traveller comes in from the right. After a crossing the exotic field settles into a new, lopsided shape.' : 'Pulse fields against distance from the throat; red marks a horizon.';
       if (!tr) $('ro-m-sub').textContent = 'change since the start';
     }
-    if (kind === 'probe') {
+    if (kind === 'quant') {
+      const w = qn.wobble;
+      $('ro-m').textContent = w === null ? 'measuring' : (100 * w < 0.01 ? '<0.01' : (100 * w).toPrecision(2)) + '% of its size';
+      $('ro-m-sub').textContent = w === null ? 'starts once the controller does' : (w > 2e-3 ? '≈ ' + Math.round(w * qn.bP).toLocaleString() + ' Planck lengths' : 'within the simulation\'s own noise');
+      $('q-fuel').textContent = 'short by ×' + big(qn.fuelShort);
+    } else if (kind === 'probe') {
       const q = f.probes && f.probes.length ? f.probes[f.probes.length - 1] : null;
       $('ro-m').textContent = !q ? 'none yet' : { fly: 'in flight', through: 'out the far side', back: 'swung back' }[q.state];
       $('ro-m-sub').textContent = !q ? 'press Launch probe' : 'its clock: ' + q.tau.toFixed(1) + ' of our ' + q.age.toFixed(1);
@@ -360,10 +367,11 @@
     S.hr = []; S.hu = []; S.hd = []; S.nPulses = 0; S.trails = {}; S.lastProbe = null;
     if (S.tab === 'trav') { S.d = 1; send({ type: 'transit', cfg: Object.assign(cfg(), { travMass: S.travMass, detector: S.detector }) }); }
     else if (S.tab === 'probe') { S.d = 1; send({ type: 'transit', cfg: Object.assign(cfg(), { travMass: S.shell ? 5e-3 : 0, detector: true }) }); launch(); }
+    else if (S.tab === 'quant') { S.d = 1; send({ type: 'quantum', cfg: Object.assign(cfg(), { bP: S.bP }) }); }
     else send({ type: 'reset' });
     paintStatic();
   }
-  const TABS = { hold: 'hold-open', trav: 'traveller', probe: 'probe' };
+  const TABS = { hold: 'hold-open', trav: 'traveller', probe: 'probe', quant: 'quantum' };
   function setTab(tab, start) {
     S.tab = tab; document.documentElement.dataset.tab = tab;
     Object.keys(TABS).forEach((k) => $('tab-' + k).setAttribute('aria-selected', String(k === tab)));
@@ -372,6 +380,8 @@
   const tabOfHash = () => Object.keys(TABS).find((k) => location.hash === '#' + TABS[k]) || 'hold';
   Object.keys(TABS).forEach((k) => $('tab-' + k).addEventListener('click', () => { if (S.tab !== k) { setTab(k, true); try { location.hash = TABS[k]; } catch (e) {} } }));
   window.addEventListener('hashchange', () => { const t = tabOfHash(); if (t !== S.tab) setTab(t, true); });
+  $('qb').addEventListener('input', (e) => { S.bP = Math.pow(10, Number(e.target.value)); paintStatic(); });
+  $('qb').addEventListener('change', () => { if (S.tab === 'quant') startRun(); });
   $('pv').addEventListener('input', (e) => { S.pv = Number(e.target.value); paintStatic(); });
   $('pb').addEventListener('input', (e) => { S.pb = Number(e.target.value); paintStatic(); });
   $('launch').addEventListener('click', launch);

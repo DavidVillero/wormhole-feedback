@@ -579,3 +579,27 @@ Figure: `article/fig_piece2_limits.png` (`piece2_figures.py`). Numbers: `results
 - The detector reads the normal field's flux directly. A detector that only sees geometry would need a different calibration.
 - The odd (drifting) sector is tracked, not controlled. A controller that also holds the throat in place would need one-sided actuation.
 - The far-side Misner-Sharp mass is not a usable transfer measure here: each actuator pulse re-solves the constraints outward to the boundary, so the far-field mass also records the actuator's own bookkeeping (~0.1 over a run). Energy fractions are used instead.
+
+## Stage 4 (Piece 3): quantum fuel and quantum measurement
+
+Question: if the negative energy must come from quantum fields and the throat must be measured
+quantum-mechanically, is there any throat size the controller can still hold?
+
+- `quantum_walls.py`: formula limits. Fuel (Ford–Roman, flat space, Lorentzian sampling f b): b <= 0.49 l_P/f^2,
+  5.4 l_P at the pulse width f = 0.3. Measurement (Doherty–Jacobs quantum LQG on the throat mode, M_eff = 0.20,
+  dead time 1.25 b): wobble 8.8 l_P whatever the size.
+- `quantum_noise_run.py`: the Part 1 LQG controller in the full solver with measurement noise and back-action
+  kicks (derivative part of the unstable mode; verified as a pure velocity kick, open-loop response
+  sinh(lam t)/lam to 0.2%), each run against a noise-free twin of the same length and grid, at ell = 1e-7.
+  Noise starts after the controller's first decision. Steady wobble 50–74 l_P (median 54; 24–36 q0), fast part
+  13–19 q0; ideal floor 8.8 l_P. The kick model is the most favourable one, so these are lower bounds.
+  Best measurement strength: broad minimum near 0.73, consistent with the formula.
+- Nonlinear effect: the controller's pulses inflate the throat in proportion to ell^2 (~5e6 ell^2 per b at the
+  stiff tuning). At b = 1e4 l_P runs are lost; at 1e5 l_P the throat drifts 5% in 100 b.
+- Retracted after review: the "slow wander" and the ~290 l_P total wobble (start-up artefact: the filter's drift
+  estimate was seeded with the first kick, plus a twin of a different length), and the fuel-cap collapse as
+  evidence (the noise-free run collapses under the same cap). The fuel-cap scaling argument stands.
+- Figure: `article/fig_piece3_walls.png`. Results: `results_quantum_walls.json`, `results_quantum_noise.json`.
+- Independent reviews (Fable, twice): agree on both limits and that the window is closed; main caveats are that a classical
+  phantom field obeys no quantum inequality (we assume real quantum fuel), the static background is the binding
+  fuel constraint, M_eff is approximate, and Shinkai & Hayward (2002) is prior art for tuned ghost-pulse maintenance.
