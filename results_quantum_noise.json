@@ -1,16 +1,60 @@
 {
- "units": "q0 = l_P/sqrt(M_eff lam) = 2.06 l_P",
- "method": "clean start (noise after the first decision), matched-length twins, ell = 1e-7 (linear regime), 100 b runs, wobble measured from t = 20",
- "formula_floor_planck": 8.8,
- "steady_wobble_q0": {
-  "WR100": {
-   "s1": 26.2,
-   "s2": 35.9,
-   "s3": 24.5
+ "units": "Planck lengths l_P unless stated; q0 = l_P/sqrt(M_eff lam) = 2.06 l_P",
+ "method": "clean start (noise after the first decision), matched twins (same T and grid), b = 1e7 l_P (ell = 1e-7, linear regime), 100 b runs, statistics over 20 <= t <= 100. Rebuilt by quantum_noise_summarise.py from the saved runs.",
+ "estimators": "wobble = time RMS of the signed noisy-minus-twin radius difference; wobble_sd = the same about its mean; max_excursion = largest |difference|; fast_jitter = standard deviation after removing a 5 b moving average",
+ "formula_floor_planck": 8.777,
+ "small_noise_runs_b_1e7": {
+  "stiff (WH_WR=100)": {
+   "s1": {
+    "wobble_planck": 54.0,
+    "wobble_sd_planck": 51.0,
+    "max_excursion_planck": 161.0,
+    "fast_jitter_planck": 35.8
+   },
+   "s2": {
+    "wobble_planck": 74.0,
+    "wobble_sd_planck": 61.8,
+    "max_excursion_planck": 223.0,
+    "fast_jitter_planck": 38.4
+   },
+   "s3": {
+    "wobble_planck": 50.5,
+    "wobble_sd_planck": 47.7,
+    "max_excursion_planck": 178.0,
+    "fast_jitter_planck": 35.3
+   },
+   "s4": {
+    "wobble_planck": 67.3,
+    "wobble_sd_planck": 50.0,
+    "max_excursion_planck": 181.0,
+    "fast_jitter_planck": 31.5
+   },
+   "s5": {
+    "wobble_planck": 64.0,
+    "wobble_sd_planck": 53.0,
+    "max_excursion_planck": 185.0,
+    "fast_jitter_planck": 38.3
+   }
   },
-  "WR1": {
-   "s1": 24.9,
-   "s2": 28.7
+  "default (WH_WR=1)": {
+   "s1": {
+    "wobble_planck": 51.2,
+    "wobble_sd_planck": 48.1,
+    "max_excursion_planck": 145.0,
+    "fast_jitter_planck": 26.2
+   },
+   "s2": {
+    "wobble_planck": 59.1,
+    "wobble_sd_planck": 59.1,
+    "max_excursion_planck": 157.0,
+    "fast_jitter_planck": 28.4
+   },
+   "s3": {
+    "wobble_planck": 51.3,
+    "wobble_sd_planck": 49.7,
+    "max_excursion_planck": 135.0,
+    "fast_jitter_planck": 29.1
+   }
   }
  },
  "steady_wobble_planck": {
@@ -18,36 +62,39 @@
   "range": [
    50,
    74
-  ]
- },
- "fast_jitter_q0": {
-  "WR100": [
-   17.1,
-   18.6
   ],
-  "WR1": [
-   12.7,
-   13.8
-  ]
+  "runs": "the five first reported: stiff seeds 1-3, default seeds 1-2",
+  "all_runs_median": 57,
+  "all_runs_range": [
+   50,
+   74
+  ],
+  "all_runs_n": 8,
+  "ratio_to_formula_floor": 6.15
  },
- "best_measurement_strength": "broad minimum near 0.73 (17.4 / 12.8 / 18.3 q0 at 0.2 / 0.73 / 2.5, one seed): consistent with the formula, not a sharp test",
- "kick_model": "back-action applied as a pure velocity kick on the unstable mode (verified: open-loop response sinh(lam t)/lam to 0.2%); a realistic measurement also kicks other degrees of freedom, so these wobbles are lower bounds",
- "pulse_self_energy": "the controller pulses inflate the throat in proportion to ell^2: ~5e6 ell^2 per b (WR100), ~1e6 ell^2 per b (WR1); b = 1e4 l_P runs are lost (t = 20-61), b = 1e5 l_P drifts 5% in 100 b (WR100) and 21% in 150 b (WR1)",
- "fuel_cap": "not used as evidence: with the cap (2.3 ell^2) the controller is effectively off, and the noise-free run collapses under the same cap (t = 24.3 vs 21.5 noisy). Noise-driven pulse rms 101-115 ell (WR100), ~25 ell (WR1); their energy density rivals the wormhole own for b <~ 1400 l_P",
- "retracted": "earlier slow wander and ~290 l_P total wobble came from seeding the filter drift estimate with the first back-action kick, plus a twin of a different length; fuel-cap collapse is not caused by quantum noise",
  "walls_planck": {
-  "fuel_background": [
-   5.4,
-   49
-  ],
-  "measurement_formula": [
-   88,
-   880
-  ],
-  "measurement_simulated": [
-   540,
-   5400
-  ]
+  "fuel_background_by_f": {
+   "0.03": 542.9,
+   "0.1": 48.86,
+   "0.3": 5.429
+  },
+  "measurement_formula_by_tolerance": {
+   "0.01": 877.7,
+   "0.03": 292.6,
+   "0.1": 87.77
+  },
+  "measurement_inferred_from_simulated_wobble_by_tolerance": {
+   "0.01": 5400.0,
+   "0.1": 540.0
+  },
+  "note": "the last row is the b = 1e7 median wobble divided by a tolerated RMS fraction: an extrapolation, not a survival boundary. For survival see results_quantum_boundary.json"
  },
- "review": "Fable 5.2 second review, Dec 3 2026"
+ "earlier_notes_not_rebuilt_here": {
+  "best_measurement_strength": "broad minimum near 0.73 (17.4 / 12.8 / 18.3 q0 at 0.2 / 0.73 / 2.5, one seed): consistent with the formula, not a sharp test",
+  "kick_model": "back-action applied as a pure velocity kick on the unstable mode (verified: open-loop response sinh(lam t)/lam to 0.2%); a realistic measurement also kicks other degrees of freedom, so these wobbles are lower bounds",
+  "fuel_cap": "not used as evidence: with the cap (2.3 ell^2) the controller is effectively off, and the noise-free run collapses under the same cap (t = 24.3 vs 21.5 noisy). Noise-driven pulse rms 101-115 ell (WR100), ~25 ell (WR1); their energy density rivals the wormhole own for b <~ 1400 l_P",
+  "retracted": "earlier slow wander and ~290 l_P total wobble came from seeding the filter drift estimate with the first back-action kick, plus a twin of a different length; fuel-cap collapse is not caused by quantum noise"
+ },
+ "pulse_self_energy": "superseded by results_quantum_boundary.json (defined growth and drift statistics per run)",
+ "review": "Fable 5.2 second review, Dec 3 2026; Astra review of the Part 3 draft, Dec 9 2026 (Stage 4b)"
 }

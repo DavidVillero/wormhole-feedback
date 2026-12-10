@@ -20,8 +20,23 @@ own negative energy inflates the throat in proportion to ell^2.
 Because the throat dynamics are linear at these amplitudes, each noisy run is paired with a
 noise-free twin and the jitter is their difference, which removes the grid's own steady offset.
 
-  python3 quantum_noise_run.py ELL KT SEED T VR   ->  runs/qnoise_*.npz, appended to results_quantum_noise.json
+  python3 quantum_noise_run.py ELL KT SEED T VR   ->  one file runs/qnoise_<tag>.npz per run, plus a printed line
   ELL = 0 runs the noise-free twin.  VR = filter's assumed radius-noise variance (scaled), swept for tuning.
+  This script only saves the run.  The summary numbers (results_quantum_noise.json and the review results) are
+  rebuilt from the saved runs by quantum_noise_summarise.py, which also defines every estimator.
+
+Environment:
+  WH_WR      radius weight of the regulator (1 = default tuning, 100 = stiff tuning)
+  WH_DX      grid spacing (default 0.025)
+  QN_DIR     output folder (default runs/)
+  QN_ONLY    'sensor' or 'kick': keep only one of the two noise sources
+  QN_F       fuel rule on the controller's pulses: cap the pulse amplitude so that the peak pulse density
+             (alpha = 12.6 a in units of the background density, at w = 0.3, d = 1) stays inside the flat-space
+             quantum-inequality allowance for sampling time f b:  a <= (sqrt(3/(4 pi))/f^2)^2 ell^2 / 12.6.
+             The controller's built-in limit (0.02) still applies.  This caps the PULSES only: the background
+             phantom field is classical and is not changed (it exceeds the same allowance for b > 0.49 l_P/f^2).
+  QN_CAP_ELL the ell used for the cap, for a noise-free twin under the same cap (ELL = 0 QN_CAP_ELL=1e-3)
+  QN_CAP     legacy: multiplies the f = 0.3 cap (QN_CAP=1 is QN_F=0.3)
 """
 import json
 import math
@@ -50,6 +65,12 @@ def design2(m, vr, r_u, w_rate, q_g, q_f, q_v, q_z, w_radius):
     S = dare(A.T, Cs.T, W, V)
     Mk = S @ Cs.T @ np.linalg.inv(Cs @ S @ Cs.T + V)/k
     return {'K': Kf, 'Mk': Mk}
+
+
+def pulse_cap(f, ell):
+    """Largest pulse amplitude a whose peak density (12.6 a background densities) fits the quantum-inequality
+    allowance at sampling time f b, for a throat of radius b = l_P/ell."""
+    return (math.sqrt(3/(4*math.pi))/f**2)**2*ell**2/12.6
 
 
 class QuantumLQG(LQG):
@@ -105,16 +126,20 @@ if __name__ == '__main__':
     bal = json.load(open('runs/balance_log%s.json' % TAG))
     x = grid(DX, T + 1.0 + 16.0)
     ctl = QuantumLQG(m, g, x, ell, kt, seed)
-    if 'QN_CAP' in os.environ:
+    cap_ell = float(os.environ.get('QN_CAP_ELL', ell))
+    cap_f = float(os.environ['QN_F']) if 'QN_F' in os.environ else (0.3 if 'QN_CAP' in os.environ else 0.0)
+    if cap_f:
         # fuel cap from the quantum inequality: pulse density alpha = 12.6 a (interference term, w = 0.3,
-        # d = 1; Fable review) must satisfy alpha <= (sqrt(3/(4 pi))/w^2)^2 ell^2, i.e. a <= 2.34 ell^2,
+        # d = 1; Fable review) must satisfy alpha <= (sqrt(3/(4 pi))/f^2)^2 ell^2 (2.34 ell^2 on a at f = 0.3),
         # times an optional fudge factor QN_CAP for the uncertain QI constant
-        ctl.a_max = float(os.environ['QN_CAP'])*(math.sqrt(3/(4*math.pi))/0.3**2)**2*ell**2/12.6
+        ctl.a_max = min(ctl.a_max, float(os.environ.get('QN_CAP', 1.0))*pulse_cap(cap_f, cap_ell))
     r = evolve(x, initial_state(x, s_amp=0.5*(bal['lo'] + bal['hi'])), T, out_dt=OUT_DT, controller=ctl, ctrl_dt=DT)
     h = r['hist']
-    tag = 'ell%g_k%g_s%d_v%g_T%g%s%s%s%s' % (ell, kt, seed, vr, T, os.environ.get('QN_ONLY', ''), ('_wr' + os.environ['WH_WR']) if 'WH_WR' in os.environ else '',
-                                         ('_cap' + os.environ['QN_CAP']) if 'QN_CAP' in os.environ else '', TAG)
+    tag = 'ell%g_k%g_s%d_v%g_T%g%s%s%s%s%s' % (ell, kt, seed, vr, T, os.environ.get('QN_ONLY', ''), ('_wr' + os.environ['WH_WR']) if 'WH_WR' in os.environ else '',
+                                         ('_cap' + os.environ['QN_CAP']) if 'QN_CAP' in os.environ else '',
+                                         ('_f%g_c%g' % (cap_f, cap_ell)) if 'QN_F' in os.environ else '', TAG)
     L = np.array(ctl.launch) if ctl.launch else np.zeros((0, 2))
     np.savez(os.environ.get('QN_DIR', 'runs') + '/qnoise_%s.npz' % tag, t=h['t'], R0=h['R0'], H=h['H'], outcome=r['outcome'], lifetime=r['lifetime'],
-             launch_t=L[:, 0], launch_a=L[:, 1], a_max=ctl.a_max, sat=ctl.sat)
+             launch_t=L[:, 0], launch_a=L[:, 1], a_max=ctl.a_max, sat=ctl.sat,
+             ell=ell, kt=kt, seed=seed, vr=vr, T=T, wr=tune['w_radius'], dx=DX, cap_f=cap_f, cap_ell=cap_ell)
     print(tag, r['outcome'], r['lifetime'], 'saturated', ctl.sat, 'a_max %.2e' % ctl.a_max, 'rms pulse %.2e' % (L[:, 1].std() if len(L) else 0), 'max H %.1e' % np.nanmax(h['H']))
