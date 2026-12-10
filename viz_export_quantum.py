@@ -12,7 +12,9 @@ import numpy as np
 from control_lqg import build_model
 from control_lqg_run import TUNE
 from quantum_noise_run import design2, MEFF, LAM
-from viz_export import sparse
+def sparse(Mx):
+    i, j = np.nonzero(Mx)
+    return [[int(a), int(b), float(Mx[a, b])] for a, b in zip(i, j)]
 
 m = build_model(1.0)
 g = design2(m, 1.0, **TUNE)
