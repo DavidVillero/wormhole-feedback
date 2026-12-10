@@ -603,3 +603,87 @@ quantum-mechanically, is there any throat size the controller can still hold?
 - Independent reviews (Fable, twice): agree on both limits and that the window is closed; main caveats are that a classical
   phantom field obeys no quantum inequality (we assume real quantum fuel), the static background is the binding
   fuel constraint, M_eff is approximate, and Shinkai & Hayward (2002) is prior art for tuned ghost-pulse maintenance.
+
+## Stage 4b (Piece 3 review): what the simulation did and did not test
+
+An independent review of the Part 3 draft (Astra, Dec 9 2026) checked the numbers against this repository and
+replayed the key runs. Its findings, what changed, and two scenarios the work had not tested.
+
+What the review found
+- The wobble result holds (replayed: 53.99 l_P RMS for the plotted pair). The draft overstated two things: that the
+  simulation "played by" the fuel rule (the fuel limit was only ever calculated; the simulated phantom field is
+  classical), and that the live tab shows collapse into a black hole (see the labelling fault below).
+- Sizes are radii, not "across". The 8.8 l_P is an optimised RMS prediction error for one linear mode with an assumed
+  mode mass (phantom kinetic term only; the full calculation could change it, or its sign). A mass 3.2 times larger
+  closes the ideal 1.8 gap at f = 0.1.
+- The fuel ceiling depends on the sampling time: 5.4 / 49 / 543 l_P at f = 0.3 / 0.1 / 0.03. At f = 0.03 the ideal
+  10% requirement (88 l_P) fits under it.
+- 540–5,400 l_P is an extrapolation of the b = 1e7 l_P wobble, with no run near it. "Drifts 5% at 1e5 l_P" had no
+  defined estimator (replays: radii ended 8.1–9.0% above the start, quiet twin 1.2%).
+- Repo: runner docstring promised a JSON it never wrote; figure values were typed in; `piece3_wobble.py` read
+  uncommitted files; the Quantum tab's labels and inherited help text did not describe what it computes.
+
+Scenario B: runs near the boundary (`piece3_review_runs.py B`, `L`; `results_quantum_boundary.json`)
+- Ladder of 14 starting radii, 10 to 1e7 l_P, k = 0.73, T = 100, each run against a noise-free twin of the same T,
+  grid and tuning. Stiff tuning (WR = 100): 5 seeds per radius. Default tuning: 3 seeds. Estimators are defined in
+  `quantum_noise_summarise.py` (outcome, t_lost, growth, growth vs twin, twin-difference RMS, centred sd, largest
+  excursion, 5 b high-passed jitter, fitted drift rate).
+- Stiff: 0 of 50 runs alive at T = 100 for b <= 56,234 l_P (47 expand, 3 collapse; lost at t = 13–17 for b <= 3,000,
+  18–21 at 1e4, 27–36 at 31,623, 54–95 at 56,234). 20 of 20 alive for b >= 1e5. At 1e5 the radius ends 3.9–9.0% above
+  the start (twin 1.2%) and the twin-difference RMS is 2,200–4,100 l_P (2–4% of b); at 3e5, 1.5–2.0% and 710–1,140 l_P;
+  at 1e6, 1.25–1.29% and 210–330 l_P; at 1e7, 50–74 l_P (the linear-regime wobble, reproduced).
+- Longer runs (T = 300, own twin): all three b = 1e5 runs are lost (expand) at t = 123–135. Both b = 3e5 runs are alive
+  at 300 with the radius within 0.5% of the start (largest excursion 3%).
+- Default: 0 of 3 alive for b <= 1e4; 1 of 3 at 31,623 (the survivor's radius nearly doubled); 3 of 3 for b >= 56,234
+  (grown 10–18% at 56,234, 5.0–5.6% at 1e5 against a twin at 3.2%).
+- So the survival boundary of this controller over 100 b lies between about 5.6e4 and 1e5 l_P (stiff), 3e4–5.6e4
+  (default), and moves up with run length. That is two orders above the 540 l_P inferred from the small-noise wobble.
+  The losses are mostly expansions: the noise-driven pulses carry negative energy that inflates the throat (the ell^2
+  effect of Stage 4), and the built-in pulse limit (0.02) saturates near the end. This is a result about this
+  controller (classical tuning, radius-only observer, 0.02 limit), not a bound. Below about 1e4 l_P the runs are deep
+  in the nonlinear regime and are survival tests only.
+- The small-noise wobble was re-run from scratch: 50.5–74.0 l_P over 8 runs (median 57); the first five reported runs
+  give median 54, range 50–74 as before. "Fast jitter" is now defined (5 b high-pass): 31–38 l_P stiff, 26–28 default.
+
+Scenario A: the fuel rule on the controller's pulses, inside the simulation (`piece3_review_runs.py A`;
+`results_quantum_fuelcap.json`)
+- The pulses are capped at the quantum-inequality allowance for each radius: a <= (0.489/f^2)^2 / (12.6 b^2) with b in
+  l_P (peak pulse density 12.6 a background densities at w = 0.3, d = 1), for f = 0.3, 0.1, 0.03, at b = 30 … 1e6 l_P
+  (sizes where the cap is above the built-in 0.02 are the uncapped runs of Scenario B). Each capped noisy run
+  (3 seeds stiff, 2 default) has a capped noise-free twin.
+- Capped noise-free twin: holds for b <= 100 l_P (f = 0.3), <= 1,000 (f = 0.1), <= 10,000 (f = 0.03); lost at the next
+  ladder size (300; 10,000; 31,623) in both tunings.
+- Capped with quantum noise: 0 of 110 runs alive at T = 100, at every size, sampling time and tuning. Where the twin
+  holds, the loss is due to the noise (lost at t = 14–27). Where the twin is lost too, the cap has switched the
+  controller off and the loss cannot be attributed to the noise (the noisy runs still go earlier, t = 21–25 against
+  22–33; two default-tuning twins last to t = 80–89).
+- Uncapped runs that were still open at 100 b (b >= 1e5) fire pulses far above the allowance: at 1e5 l_P the RMS pulse
+  is 440–600 times the f = 0.03 cap (stiff), 100–110 times (default); 5e4–7e4 and 1.2e4–1.4e4 times at f = 0.1.
+- What this shows: within this model the radii where the controller's pulses fit the allowance and the radii where
+  the controller can hold a measured throat do not overlap, for any of the three sampling times.
+- What it cannot show: (i) the background phantom field is classical and exceeds the same allowance for
+  b > 5.4 / 49 / 543 l_P; no run enforces that, so no run here is a wormhole obeying the fuel rule. (ii) The quiet
+  twin's need for pulses comes from grid error (start-up pulses up to 4.8e-4, late RMS 1e-6 stiff), which does not
+  scale with b, so the "twin holds up to" radii are properties of this grid. (iii) The cap uses the flat-space
+  inequality and a peak-density conversion for one pulse shape.
+
+What changed
+- `quantum_noise_run.py`: docstring matches behaviour; `QN_F` / `QN_CAP_ELL` pulse cap for any sampling time; run
+  parameters saved in each NPZ. `quantum_noise_summarise.py` rebuilds `results_quantum_noise.json`,
+  `results_quantum_boundary.json` and `results_quantum_fuelcap.json` from `runs/review/` (not committed).
+- `piece3_figures.py` reads every plotted value from the results files and draws the limits figure and the new
+  survival figure; `piece3_wobble.py` documents how to regenerate its two runs.
+- Quantum tab: relabelled readouts ("Recent radius variation (% of starting radius)", "Background density needed ÷
+  quantum allowance (0.30 crossing time)", largest pulse ÷ allowance), the Planck-length number always shown, help
+  text for what is and is not tested, original-experiment margins hidden on this tab, no reading noise while control
+  is off, optional `?seed=N` for repeatable clips, tab renamed "Measure it the quantum way".
+- Labelling fault found while re-recording the clip: a run that broke down after a trapped surface had been seen
+  earlier was labelled "Collapsed into a black hole" even when the throat had since grown past twice its radius. The
+  clip in the first draft (t = 27.6, radius 3.42 and growing) was such a run. Those runs are now labelled "Blown
+  open". In ten seeded replays at 31,623 l_P, eight blow open and two collapse; the Python ladder gives 4 and 1. The
+  end card no longer claims a singularity.
+- `live/validate_quantum.js`: seeded, with a noise-free twin and a pass/fail check (65 l_P at b = 1e7, allowed 35–110).
+
+Caveats carried forward: one-mode measurement model with kicks confined to that mode (a floor, not a detector
+model); M_eff unknown beyond the phantom kinetic term; flat-space quantum inequality for one free field; T = 100–300 b
+only; 3–5 seeds per point; the browser replays use their own noise and are not twin-subtracted.
