@@ -164,11 +164,13 @@
     if (!alive && f.end) {
       g.fillStyle = COL.fg; g.textAlign = 'center';
       const msg = { collapse: 'Collapsed into a black hole', expand: 'Blown open', breakdown: 'The numerical solution broke down' }[f.end.kind];
+      g.fillStyle = 'rgba(8, 12, 28, 0.82)'; g.fillRect(CX - 570, H - 136, 1140, 92);      // keep the text readable over the drawing
+      g.fillStyle = COL.fg;
       g.font = '600 30px "Space Grotesk", system-ui, sans-serif'; g.fillText(msg, CX, H - 96);
       g.font = '400 19px "IBM Plex Sans", system-ui, sans-serif'; g.fillStyle = COL.muted;
       const sub = f.end.kind === 'collapse'
-        ? 'at t = ' + f.end.t.toFixed(1) + (f.end.horizon ? ', horizon radius ' + f.end.horizon.toFixed(2) : '') + '. A singularity formed, so the solver stops here.'
-        : f.end.kind === 'expand' ? 'throat radius passed 8 at t = ' + f.end.t.toFixed(1) + '. Press Start over to try again.'
+        ? 'at t = ' + f.end.t.toFixed(1) + (f.end.horizon ? ', after a trapped surface of radius ' + f.end.horizon.toFixed(2) + ' was detected' : ', the throat pinched off') + '. The solver stops here.'
+        : f.end.kind === 'expand' ? (f.end.R0 >= 7.9 ? 'throat radius passed 8' : isFinite(f.end.R0) && f.end.R0 > 2 ? 'throat radius passed ' + Math.floor(f.end.R0) + ' and the solver could not follow it' : 'the throat kept growing') + ' at t = ' + f.end.t.toFixed(1) + '. Press Start over to try again.'
         : 'constraint residual grew too large at t = ' + f.end.t.toFixed(1) + '.';
       g.fillText(sub, CX, H - 66);
     }
@@ -316,7 +318,7 @@
     const tr = f.transit || null, qn = f.quantum || null, kind = qn ? 'quant' : !tr ? 'sym' : (S.tab === 'probe' ? 'probe' : 'trav');
     if (S.kind !== kind) {
       S.kind = kind;
-      $('ro-m-lab').textContent = { sym: 'Mass seen from far away', trav: 'Came out the far side', probe: 'Latest probe', quant: 'Throat wobble' }[kind];
+      $('ro-m-lab').textContent = { sym: 'Mass seen from far away', trav: 'Came out the far side', probe: 'Latest probe', quant: 'Recent radius variation' }[kind];
       $('kick-m').disabled = $('kick-p').disabled = !!tr; $('leg-det').hidden = !tr; $('leg-probe').hidden = kind !== 'probe';
       $('c-u-cap').textContent = tr ? 'Bars: field amplitude of each pulse (up opens, down shuts, logarithmic). Violet line: matter passing the detector.' : 'Field amplitude of each pulse. Up opens, down shuts. Logarithmic.';
       $('c-p-title').textContent = kind === 'probe' ? 'Probe energy' : 'Inside the spacetime now';
@@ -325,9 +327,13 @@
     }
     if (kind === 'quant') {
       const w = qn.wobble;
-      $('ro-m').textContent = w === null ? 'measuring' : (100 * w < 0.01 ? '<0.01' : (100 * w).toPrecision(2)) + '% of its size';
-      $('ro-m-sub').textContent = w === null ? 'starts once the controller does' : (w > 2e-3 ? '≈ ' + Math.round(w * qn.bP).toLocaleString() + ' Planck lengths' : 'within the simulation\'s own noise');
-      $('q-fuel').textContent = 'short by ×' + big(qn.fuelShort);
+      // spread (standard deviation about the recent mean) of this one run's radius over the last 20 crossing
+      // times.  It includes motion a noise-free run also has, so it is not the twin-difference wobble of the article.
+      const wl = w === null ? 0 : w * qn.bP;
+      $('ro-m').textContent = w === null ? 'measuring' : (100 * w < 0.01 ? '<0.01' : (100 * w).toPrecision(2)) + '% of starting radius';
+      $('ro-m-sub').textContent = w === null ? 'starts once the controller does' : '≈ ' + (wl < 1e4 ? Number(wl.toPrecision(2)).toLocaleString() : big(wl)) + ' Planck lengths' + (100 * w < 0.01 ? ' (below the 0.01% display threshold)' : '') + ', quiet-run motion included';
+      $('q-fuel').textContent = '×' + big(qn.fuelShort);
+      $('q-pulse').textContent = qn.pulseShort > 0 ? '×' + big(qn.pulseShort) : 'no pulse yet';
     } else if (kind === 'probe') {
       const q = f.probes && f.probes.length ? f.probes[f.probes.length - 1] : null;
       $('ro-m').textContent = !q ? 'none yet' : { fly: 'in flight', through: 'out the far side', back: 'swung back' }[q.state];
@@ -363,11 +369,13 @@
   $('det-on').addEventListener('click', () => { S.detector = true; paintStatic(); });
   $('det-off').addEventListener('click', () => { S.detector = false; paintStatic(); });
   const launch = () => send({ type: 'probe', v: S.pv, b: S.pb });
+  // ?seed=N in the address repeats one noise sequence on the Quantum tab (used for recorded clips); normally fresh noise
+  const SEED = (() => { const v = Number(new URLSearchParams(location.search).get('seed')); return Number.isInteger(v) && v > 0 ? v : undefined; })();
   function startRun() {            // a fresh run of whichever experiment the open tab shows
     S.hr = []; S.hu = []; S.hd = []; S.nPulses = 0; S.trails = {}; S.lastProbe = null;
     if (S.tab === 'trav') { S.d = 1; send({ type: 'transit', cfg: Object.assign(cfg(), { travMass: S.travMass, detector: S.detector }) }); }
     else if (S.tab === 'probe') { S.d = 1; send({ type: 'transit', cfg: Object.assign(cfg(), { travMass: S.shell ? 5e-3 : 0, detector: true }) }); launch(); }
-    else if (S.tab === 'quant') { S.d = 1; send({ type: 'quantum', cfg: Object.assign(cfg(), { bP: S.bP }) }); }
+    else if (S.tab === 'quant') { S.d = 1; send({ type: 'quantum', cfg: Object.assign(cfg(), { bP: S.bP, seed: SEED }) }); }
     else send({ type: 'reset' });
     paintStatic();
   }

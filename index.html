@@ -132,7 +132,7 @@ td { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
     <button role="tab" id="tab-hold" aria-selected="true">Hold it open</button>
     <button role="tab" id="tab-trav" aria-selected="false">Send a traveller through</button>
     <button role="tab" id="tab-probe" aria-selected="false">Drop a probe in</button>
-    <button role="tab" id="tab-quant" aria-selected="false">Play by quantum rules</button>
+    <button role="tab" id="tab-quant" aria-selected="false">Measure it the quantum way</button>
   </div>
 
   <div class="console">
@@ -209,13 +209,15 @@ td { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
       </div>
 
       <div data-tab="quant">
-      <h2>Quantum rules</h2>
+      <h2>Quantum measurement</h2>
       <div class="group">
-        <label class="lab" for="qb"><span>Throat radius</span><output id="qb-out"></output></label>
+        <label class="lab" for="qb"><span>Starting throat radius</span><output id="qb-out"></output></label>
         <input type="range" id="qb" min="3" max="7" step="0.25" value="5">
-        <p class="hint">The size of the throat in Planck lengths sets how much quantum mechanics matters. Every reading of the throat now carries quantum noise, and every measurement kicks the throat. Smaller throats feel it more. Changing the size starts a new run. In our full simulations the controller lost the wormhole at 10,000 Planck lengths and let it drift at 100,000.</p>
-        <div class="ro-q"><span>Quantum fuel</span> <b id="q-fuel">&ndash;</b></div>
-        <p class="hint">Quantum fields can only make negative energy in short bursts. This is how far short they fall of what the wormhole itself needs at this size. They only suffice below about 5 Planck lengths.</p>
+        <p class="hint">The starting radius of the throat in Planck lengths sets how much quantum mechanics matters. After a clean first reading, every reading of the radius carries quantum noise and every measurement kicks the throat. Smaller throats feel it more. Changing the size starts a new run with fresh noise, so two runs at one size can end differently. In our full simulations (five runs per size, 100 crossing times) this controller lost every throat at 56,000 Planck lengths and below, and kept every one open at 100,000 and above.</p>
+        <div class="ro-q"><span>Background density needed &divide; quantum allowance (0.30 crossing time)</span> <b id="q-fuel">&ndash;</b></div>
+        <div class="ro-q"><span>Largest control pulse so far &divide; the same allowance</span> <b id="q-pulse">&ndash;</b></div>
+        <p class="hint">Quantum fields can only hold negative energy in short bursts. The first number compares the negative energy density this throat needs at rest with what one ordinary quantum field may hold, averaged over 0.30 of a crossing time (the width of the control pulses). It is 1 at about 5 Planck lengths and grows as the radius squared. The second does the same for the strongest pulse fired so far. Neither is enforced here: the simulated fuel is a classical field with no such limit, so the run carries on however large the numbers are.</p>
+        <p class="hint">The readout &ldquo;Recent radius variation&rdquo; is the spread of this one run's radius over the last 20 crossing times. It includes motion a noise-free run also has, so it will not match the noisy-minus-quiet wobble of about 54 Planck lengths in the write-up.</p>
       </div>
       </div>
 
@@ -249,7 +251,7 @@ td { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
         </div>
       </div>
 
-      <div class="margin-box">
+      <div class="margin-box" data-tab="hold trav probe">
         <div class="bar" aria-hidden="true"><span class="tol" id="bar-tol"></span><span class="mark" id="bar-mark"></span></div>
         <span id="margin-text"></span>
         <span class="small" id="margin-best"></span>
@@ -293,11 +295,22 @@ td { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
         <li>A traveller run solves both sides of the wormhole (4,801 points out to 60 throat radii each way), because one traveller breaks the mirror symmetry. The controller then reads the throat where it is narrowest, which drifts in these coordinates after a crossing, and fires its pulses around that point. Checked against the Python runs at masses 0.005, 0.01 and 0.0125: same outcomes, the same time of loss (55.4), and peak throat offsets of 1.9% vs 1.9% and 6.7% vs 8.8%. The outer edges differ, so the match is not exact.</li>
         <li>A probe is a test particle: its path is the geodesic equation solved on the same grid, step for step with the spacetime. On the wormhole at rest it reproduces the known answers (straight-line radial fall, turning back at the right radius when aimed wide, energy conserved to 2 parts in 100,000). It has no gravity of its own, so the wormhole and the controller ignore it.</li>
         <li>Every pulse, from the controller or from you, is added as a shell of field with the geometry re-solved around it, so the spacetime always satisfies Einstein's equations.</li>
-        <li>The controller is the Kalman filter and regulator from our tests. It sees only the throat's radius and how fast it is changing, delayed by the light-travel time, and it ignores the first 10 time units, which carry a start-up transient.</li>
+        <li data-tab="hold trav probe">The controller is the Kalman filter and regulator from our tests. It sees only the throat's radius and how fast it is changing, delayed by the light-travel time, and it ignores the first 10 time units, which carry a start-up transient.</li>
+        <li data-tab="quant">The controller on this tab is the same Kalman filter and regulator, one throat radius away, redesigned to steer from the radius alone. It starts from one clean reading of the radius and its rate of change. After that every radius reading carries quantum noise, the rate reading is ignored, and each measurement kicks the throat's unstable mode (and only that mode). The noise follows Doherty and Jacobs's model of a continuously watched object: a budget for one mode, not a theory of a gravity detector. With control off nothing is measured, so there is no noise and no kick; switching it back on restarts the filter from the readings it already has.</li>
         <li>Lengths are in throat radii; times are light-crossing times of the throat. The drawing is the shape space would have if it could be embedded in flat space, with small changes magnified so you can see them.</li>
       </ul>
     </div>
-    <div>
+    <div data-tab="quant">
+      <h2>What this tab does and does not test</h2>
+      <ul>
+        <li>It tests quantum measurement: noisy readings and the kicks that come with them. It does not test quantum fuel. The two fuel numbers in the panel are calculated beside the run and nothing enforces them.</li>
+        <li>&ldquo;Recent radius variation&rdquo; is the standard deviation of this run's radius about its recent mean, over the last 20 crossing times, as a share of the starting radius. To isolate the effect of the noise you have to subtract a noise-free twin, which the page does not do; <code>node live/validate_quantum.js</code> does.</li>
+        <li>A run ends as &ldquo;Blown open&rdquo; when the radius grows past the solver's reach, and as &ldquo;Black hole&rdquo; when the throat pinches off or the solution breaks down after a trapped surface was detected. A trapped surface is a region light cannot leave at that moment. The code does not trace an event horizon or follow a singularity.</li>
+        <li>The controller keeps its built-in limit on pulse size (0.02) and the tuning it had for classical disturbances. The loop delay at this distance is about 1.25 crossing times. The model-error slider still works, but the margins quoted on the other tabs were worked out for the original controller, which also read the throat's rate of change.</li>
+        <li>The page draws its own noise, and applies each kick just after the control pulse where the published Python runs apply it just before, so single runs will not match those. In ten replays at 100,000 Planck lengths every throat was still open after 114 crossing times, with radii between 7% below and 27% above the start. At 32,000, eight of ten blew open and two collapsed.</li>
+      </ul>
+    </div>
+    <div data-tab="hold trav probe">
       <h2>How far away can the controller sit?</h2>
       <p>The further away it is, the longer the delay, and the more exactly it must know how the throat responds. Each extra throat radius of distance tightens the requirement about tenfold.</p>
       <div class="tw"><table id="margin-table"><thead><tr><th>Distance</th><th>Loop delay</th><th>Model error this controller survives</th><th>Best any controller could do</th></tr></thead><tbody></tbody></table></div>
@@ -891,7 +904,11 @@ if (typeof module !== 'undefined') module.exports = { createSimFull, createTrans
   // each reading is off by sigY and each measurement kicks the throat's growing mode by sigV (Doherty & Jacobs
   // continuous measurement, strength k).  Noise starts after the controller's first decision (clean start).
   let Q = null;
-  const gauss = () => { let u = 0, v = 0; while (u === 0) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  // cfg.seed (optional, an integer) makes the noise repeatable, for the validator and recorded clips; the page
+  // itself draws fresh noise on every run.
+  let rand = Math.random;
+  const seeded = (s) => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const gauss = () => { let u = 0, v = 0; while (u === 0) u = rand(); v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   let sim, ctl, every, cevery, st, kicks = [], lastWall = 0, lastPost = 0;
 
   function resetTransit() {
@@ -978,9 +995,11 @@ if (typeof module !== 'undefined') module.exports = { createSimFull, createTrans
     const D = LIVE.distances.find((q) => q.d === cfg.d);
     Q = null;
     if (cfg.quantum) {
+      rand = Number.isInteger(cfg.seed) ? seeded(cfg.seed) : Math.random;
       const QL = LIVE.quantum, ell = 1 / cfg.bP, q0 = ell / Math.sqrt(QL.meff * QL.lam);
       Q = { ell, sigY: q0 / Math.sqrt(8 * QL.k * QL.lam * QL.dt), sigV: q0 * QL.lam * Math.sqrt(2 * QL.k * QL.lam * QL.dt),
             win: [], allow: Math.pow(QL.fuel.bmax_planck_f03 / cfg.bP, 2), worstPulse: 0, kick: QL.kick, step: Math.round(QL.kick_dx / DX) };
+      if (cfg.quiet) { Q.sigY = 0; Q.sigV = 0; }      // noise-free twin with the same controller (validator only)
       ctl = createController({ d: 1, ctrl: QL.ctrl }, { tmOn: 10 });
     } else ctl = createController(D, { tmOn: 10 });
     every = Math.round(OUT / sim.dt); cevery = Math.round(CTRL / sim.dt);
@@ -989,6 +1008,10 @@ if (typeof module !== 'undefined') module.exports = { createSimFull, createTrans
            jm, m0: sim.mass(jm), lastTrap: null, behind: false };
     kicks = [];
   }
+
+  // How to label a run the solver can no longer follow.  A trapped surface seen earlier does not make it a collapse
+  // if the throat has since grown past twice its starting radius: that run blew open.
+  function endKind(R) { return R > 2 ? 'expand' : (st.lastTrap ? 'collapse' : 'breakdown'); }
 
   function stepOnce() {
     if (st.transit) return stepTransit();
@@ -1009,7 +1032,9 @@ if (typeof module !== 'undefined') module.exports = { createSimFull, createTrans
       }
     }
     if (st.step % every === 0) {
-      const th = sim.throat(), noisy = Q && st.t > 10.05;      // readings after the first decision carry quantum noise
+      // readings after the first decision carry quantum noise; with control off nothing is measured, so there is
+      // neither reading noise nor back-action
+      const th = sim.throat(), noisy = Q && cfg.controlOn && st.t > 10.05;
       st.hist.R0.push(noisy ? th.R + gauss() * Q.sigY : th.R); st.hist.PR0.push(th.Rt); st.newHist.push(th.R);
       if (Q && st.t > cfg.d + 15) { Q.win.push(th.R - 1); if (Q.win.length > 400) Q.win.shift(); }
     }
@@ -1018,14 +1043,14 @@ if (typeof module !== 'undefined') module.exports = { createSimFull, createTrans
     const th = sim.throat();
     st.tau += 0.5 * sim.dt * (Math.exp(s0) + Math.exp(th.S));
     // a jump this large in one step (dt = 0.0125) is the solution blowing up at a singularity, not physics
-    if (!(Math.abs(th.R - before.R) < 0.1)) return finish(st.lastTrap ? 'collapse' : 'breakdown');
+    if (!(Math.abs(th.R - before.R) < 0.1)) return finish(endKind(before.R));
     if (!(th.R > R_GONE)) return finish('collapse');
     if (th.R > R_OPEN) return finish('expand');
     if (st.step % (4 * every) === 0) {
       const hz = sim.horizons(20);
       if (hz.trap) st.lastTrap = hz.trap;
       const H = sim.constraints(10)[0];
-      if (!(H < H_BAD)) return finish(st.lastTrap ? 'collapse' : 'breakdown');
+      if (!(H < H_BAD)) return finish(endKind(th.R));
     }
   }
 
@@ -1287,11 +1312,13 @@ if (typeof module !== 'undefined') module.exports = { createSimFull, createTrans
     if (!alive && f.end) {
       g.fillStyle = COL.fg; g.textAlign = 'center';
       const msg = { collapse: 'Collapsed into a black hole', expand: 'Blown open', breakdown: 'The numerical solution broke down' }[f.end.kind];
+      g.fillStyle = 'rgba(8, 12, 28, 0.82)'; g.fillRect(CX - 570, H - 136, 1140, 92);      // keep the text readable over the drawing
+      g.fillStyle = COL.fg;
       g.font = '600 30px "Space Grotesk", system-ui, sans-serif'; g.fillText(msg, CX, H - 96);
       g.font = '400 19px "IBM Plex Sans", system-ui, sans-serif'; g.fillStyle = COL.muted;
       const sub = f.end.kind === 'collapse'
-        ? 'at t = ' + f.end.t.toFixed(1) + (f.end.horizon ? ', horizon radius ' + f.end.horizon.toFixed(2) : '') + '. A singularity formed, so the solver stops here.'
-        : f.end.kind === 'expand' ? 'throat radius passed 8 at t = ' + f.end.t.toFixed(1) + '. Press Start over to try again.'
+        ? 'at t = ' + f.end.t.toFixed(1) + (f.end.horizon ? ', after a trapped surface of radius ' + f.end.horizon.toFixed(2) + ' was detected' : ', the throat pinched off') + '. The solver stops here.'
+        : f.end.kind === 'expand' ? (f.end.R0 >= 7.9 ? 'throat radius passed 8' : isFinite(f.end.R0) && f.end.R0 > 2 ? 'throat radius passed ' + Math.floor(f.end.R0) + ' and the solver could not follow it' : 'the throat kept growing') + ' at t = ' + f.end.t.toFixed(1) + '. Press Start over to try again.'
         : 'constraint residual grew too large at t = ' + f.end.t.toFixed(1) + '.';
       g.fillText(sub, CX, H - 66);
     }
@@ -1439,7 +1466,7 @@ if (typeof module !== 'undefined') module.exports = { createSimFull, createTrans
     const tr = f.transit || null, qn = f.quantum || null, kind = qn ? 'quant' : !tr ? 'sym' : (S.tab === 'probe' ? 'probe' : 'trav');
     if (S.kind !== kind) {
       S.kind = kind;
-      $('ro-m-lab').textContent = { sym: 'Mass seen from far away', trav: 'Came out the far side', probe: 'Latest probe', quant: 'Throat wobble' }[kind];
+      $('ro-m-lab').textContent = { sym: 'Mass seen from far away', trav: 'Came out the far side', probe: 'Latest probe', quant: 'Recent radius variation' }[kind];
       $('kick-m').disabled = $('kick-p').disabled = !!tr; $('leg-det').hidden = !tr; $('leg-probe').hidden = kind !== 'probe';
       $('c-u-cap').textContent = tr ? 'Bars: field amplitude of each pulse (up opens, down shuts, logarithmic). Violet line: matter passing the detector.' : 'Field amplitude of each pulse. Up opens, down shuts. Logarithmic.';
       $('c-p-title').textContent = kind === 'probe' ? 'Probe energy' : 'Inside the spacetime now';
@@ -1448,9 +1475,13 @@ if (typeof module !== 'undefined') module.exports = { createSimFull, createTrans
     }
     if (kind === 'quant') {
       const w = qn.wobble;
-      $('ro-m').textContent = w === null ? 'measuring' : (100 * w < 0.01 ? '<0.01' : (100 * w).toPrecision(2)) + '% of its size';
-      $('ro-m-sub').textContent = w === null ? 'starts once the controller does' : (w > 2e-3 ? '≈ ' + Math.round(w * qn.bP).toLocaleString() + ' Planck lengths' : 'within the simulation\'s own noise');
-      $('q-fuel').textContent = 'short by ×' + big(qn.fuelShort);
+      // spread (standard deviation about the recent mean) of this one run's radius over the last 20 crossing
+      // times.  It includes motion a noise-free run also has, so it is not the twin-difference wobble of the article.
+      const wl = w === null ? 0 : w * qn.bP;
+      $('ro-m').textContent = w === null ? 'measuring' : (100 * w < 0.01 ? '<0.01' : (100 * w).toPrecision(2)) + '% of starting radius';
+      $('ro-m-sub').textContent = w === null ? 'starts once the controller does' : '≈ ' + (wl < 1e4 ? Number(wl.toPrecision(2)).toLocaleString() : big(wl)) + ' Planck lengths' + (100 * w < 0.01 ? ' (below the 0.01% display threshold)' : '') + ', quiet-run motion included';
+      $('q-fuel').textContent = '×' + big(qn.fuelShort);
+      $('q-pulse').textContent = qn.pulseShort > 0 ? '×' + big(qn.pulseShort) : 'no pulse yet';
     } else if (kind === 'probe') {
       const q = f.probes && f.probes.length ? f.probes[f.probes.length - 1] : null;
       $('ro-m').textContent = !q ? 'none yet' : { fly: 'in flight', through: 'out the far side', back: 'swung back' }[q.state];
@@ -1486,11 +1517,13 @@ if (typeof module !== 'undefined') module.exports = { createSimFull, createTrans
   $('det-on').addEventListener('click', () => { S.detector = true; paintStatic(); });
   $('det-off').addEventListener('click', () => { S.detector = false; paintStatic(); });
   const launch = () => send({ type: 'probe', v: S.pv, b: S.pb });
+  // ?seed=N in the address repeats one noise sequence on the Quantum tab (used for recorded clips); normally fresh noise
+  const SEED = (() => { const v = Number(new URLSearchParams(location.search).get('seed')); return Number.isInteger(v) && v > 0 ? v : undefined; })();
   function startRun() {            // a fresh run of whichever experiment the open tab shows
     S.hr = []; S.hu = []; S.hd = []; S.nPulses = 0; S.trails = {}; S.lastProbe = null;
     if (S.tab === 'trav') { S.d = 1; send({ type: 'transit', cfg: Object.assign(cfg(), { travMass: S.travMass, detector: S.detector }) }); }
     else if (S.tab === 'probe') { S.d = 1; send({ type: 'transit', cfg: Object.assign(cfg(), { travMass: S.shell ? 5e-3 : 0, detector: true }) }); launch(); }
-    else if (S.tab === 'quant') { S.d = 1; send({ type: 'quantum', cfg: Object.assign(cfg(), { bP: S.bP }) }); }
+    else if (S.tab === 'quant') { S.d = 1; send({ type: 'quantum', cfg: Object.assign(cfg(), { bP: S.bP, seed: SEED }) }); }
     else send({ type: 'reset' });
     paintStatic();
   }

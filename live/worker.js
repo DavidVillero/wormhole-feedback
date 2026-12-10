@@ -18,7 +18,11 @@
   // each reading is off by sigY and each measurement kicks the throat's growing mode by sigV (Doherty & Jacobs
   // continuous measurement, strength k).  Noise starts after the controller's first decision (clean start).
   let Q = null;
-  const gauss = () => { let u = 0, v = 0; while (u === 0) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  // cfg.seed (optional, an integer) makes the noise repeatable, for the validator and recorded clips; the page
+  // itself draws fresh noise on every run.
+  let rand = Math.random;
+  const seeded = (s) => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const gauss = () => { let u = 0, v = 0; while (u === 0) u = rand(); v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   let sim, ctl, every, cevery, st, kicks = [], lastWall = 0, lastPost = 0;
 
   function resetTransit() {
@@ -105,9 +109,11 @@
     const D = LIVE.distances.find((q) => q.d === cfg.d);
     Q = null;
     if (cfg.quantum) {
+      rand = Number.isInteger(cfg.seed) ? seeded(cfg.seed) : Math.random;
       const QL = LIVE.quantum, ell = 1 / cfg.bP, q0 = ell / Math.sqrt(QL.meff * QL.lam);
       Q = { ell, sigY: q0 / Math.sqrt(8 * QL.k * QL.lam * QL.dt), sigV: q0 * QL.lam * Math.sqrt(2 * QL.k * QL.lam * QL.dt),
             win: [], allow: Math.pow(QL.fuel.bmax_planck_f03 / cfg.bP, 2), worstPulse: 0, kick: QL.kick, step: Math.round(QL.kick_dx / DX) };
+      if (cfg.quiet) { Q.sigY = 0; Q.sigV = 0; }      // noise-free twin with the same controller (validator only)
       ctl = createController({ d: 1, ctrl: QL.ctrl }, { tmOn: 10 });
     } else ctl = createController(D, { tmOn: 10 });
     every = Math.round(OUT / sim.dt); cevery = Math.round(CTRL / sim.dt);
@@ -116,6 +122,10 @@
            jm, m0: sim.mass(jm), lastTrap: null, behind: false };
     kicks = [];
   }
+
+  // How to label a run the solver can no longer follow.  A trapped surface seen earlier does not make it a collapse
+  // if the throat has since grown past twice its starting radius: that run blew open.
+  function endKind(R) { return R > 2 ? 'expand' : (st.lastTrap ? 'collapse' : 'breakdown'); }
 
   function stepOnce() {
     if (st.transit) return stepTransit();
@@ -136,7 +146,9 @@
       }
     }
     if (st.step % every === 0) {
-      const th = sim.throat(), noisy = Q && st.t > 10.05;      // readings after the first decision carry quantum noise
+      // readings after the first decision carry quantum noise; with control off nothing is measured, so there is
+      // neither reading noise nor back-action
+      const th = sim.throat(), noisy = Q && cfg.controlOn && st.t > 10.05;
       st.hist.R0.push(noisy ? th.R + gauss() * Q.sigY : th.R); st.hist.PR0.push(th.Rt); st.newHist.push(th.R);
       if (Q && st.t > cfg.d + 15) { Q.win.push(th.R - 1); if (Q.win.length > 400) Q.win.shift(); }
     }
@@ -145,14 +157,14 @@
     const th = sim.throat();
     st.tau += 0.5 * sim.dt * (Math.exp(s0) + Math.exp(th.S));
     // a jump this large in one step (dt = 0.0125) is the solution blowing up at a singularity, not physics
-    if (!(Math.abs(th.R - before.R) < 0.1)) return finish(st.lastTrap ? 'collapse' : 'breakdown');
+    if (!(Math.abs(th.R - before.R) < 0.1)) return finish(endKind(before.R));
     if (!(th.R > R_GONE)) return finish('collapse');
     if (th.R > R_OPEN) return finish('expand');
     if (st.step % (4 * every) === 0) {
       const hz = sim.horizons(20);
       if (hz.trap) st.lastTrap = hz.trap;
       const H = sim.constraints(10)[0];
-      if (!(H < H_BAD)) return finish(st.lastTrap ? 'collapse' : 'breakdown');
+      if (!(H < H_BAD)) return finish(endKind(th.R));
     }
   }
 
