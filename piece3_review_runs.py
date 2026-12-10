@@ -3,6 +3,7 @@
   python3 piece3_review_runs.py B      boundary ladder: quantum-noise runs at a ladder of throat radii
   python3 piece3_review_runs.py A      fuel rule in the loop: the same, with the controller's pulses capped
                                         at the quantum-inequality allowance for each radius
+  python3 piece3_review_runs.py X      more seeds (10 per tuning) at the radii between 10,000 and 100,000
   python3 piece3_review_runs.py L      a few 300-crossing-time runs at the radii that were still open at 100
   python3 piece3_review_runs.py list A|B|L   print the commands without running them
 
@@ -21,6 +22,9 @@ DIR, KT, T = 'runs/review', 0.73, 100
 SIZES_B = [10, 30, 100, 300, 500, 1000, 3000, 10000, 31623, 56234, 100000, 300000, 1000000, 10000000]   # radius b in l_P
 LONG = {'T': 300, 'wr': 100, 'seeds': {100000: [1, 2, 3], 300000: [1, 2]}}
 SEEDS_B = {100: [1, 2, 3, 4, 5], 1: [1, 2, 3]}                                           # by tuning WH_WR
+# extra seeds at the radii where the outcome is not settled (added after review: 10 seeds per tuning there)
+SIZES_X = [10000, 31623, 56234, 100000]
+SEEDS_X = {100: [6, 7, 8, 9, 10], 1: [4, 5, 6, 7, 8, 9, 10]}
 SIZES_A = [10, 30, 100, 300, 1000, 10000, 31623, 56234, 100000, 1000000]
 F_A = [0.3, 0.1, 0.03]
 SEEDS_A = {100: [1, 2, 3], 1: [1, 2]}
@@ -39,6 +43,10 @@ def jobs(which):
         for wr, seeds in SEEDS_B.items():
             out.append(dict(wr=wr, ell=0.0, seed=0))
             for b in SIZES_B:
+                out += [dict(wr=wr, ell=1.0/b, seed=s) for s in seeds]
+    elif which == 'X':
+        for wr, seeds in SEEDS_X.items():
+            for b in SIZES_X:
                 out += [dict(wr=wr, ell=1.0/b, seed=s) for s in seeds]
     elif which == 'L':
         out.append(dict(wr=LONG['wr'], ell=0.0, seed=0, T=LONG['T']))

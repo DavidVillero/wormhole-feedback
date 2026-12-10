@@ -332,7 +332,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 5",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "31623": {
@@ -396,7 +396,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 5",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "56234": {
@@ -460,7 +460,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 5",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "100000": {
@@ -524,7 +524,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "5 of 5",
+      "uncapped_noisy_alive": "10 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "1000000": {
@@ -599,7 +599,7 @@
        6000000.0
       ],
       "pulse_max_over_cap": [
-       13000000.0,
+       11000000.0,
        20000000.0
       ]
      },
@@ -894,7 +894,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 5",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "31623": {
@@ -958,7 +958,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 5",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "56234": {
@@ -1022,7 +1022,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 5",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "100000": {
@@ -1086,7 +1086,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "5 of 5",
+      "uncapped_noisy_alive": "10 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "1000000": {
@@ -1161,7 +1161,7 @@
        74000.0
       ],
       "pulse_max_over_cap": [
-       160000.0,
+       140000.0,
        240000.0
       ]
      },
@@ -1264,7 +1264,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 5",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost with noise; quiet twin held under the same cap"
      },
      "31623": {
@@ -1328,7 +1328,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 5",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "56234": {
@@ -1392,7 +1392,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 5",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "100000": {
@@ -1456,7 +1456,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "5 of 5",
+      "uncapped_noisy_alive": "10 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "1000000": {
@@ -1531,7 +1531,7 @@
        600.0
       ],
       "pulse_max_over_cap": [
-       1300.0,
+       1100.0,
        2000.0
       ]
      },
@@ -1832,7 +1832,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 3",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "31623": {
@@ -1884,7 +1884,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "1 of 3",
+      "uncapped_noisy_alive": "1 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "56234": {
@@ -1936,7 +1936,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "3 of 3",
+      "uncapped_noisy_alive": "10 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "100000": {
@@ -1988,7 +1988,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "3 of 3",
+      "uncapped_noisy_alive": "10 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "1000000": {
@@ -2057,22 +2057,22 @@
      },
      "56234": {
       "pulse_rms_over_cap": [
-       590000.0,
-       680000.0
+       560000.0,
+       730000.0
       ],
       "pulse_max_over_cap": [
-       1800000.0,
-       2200000.0
+       1600000.0,
+       2500000.0
       ]
      },
      "100000": {
       "pulse_rms_over_cap": [
-       1000000.0,
-       1100000.0
+       950000.0,
+       1300000.0
       ],
       "pulse_max_over_cap": [
-       2900000.0,
-       3300000.0
+       2800000.0,
+       4100000.0
       ]
      },
      "300000": {
@@ -2318,7 +2318,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 3",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "31623": {
@@ -2370,7 +2370,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "1 of 3",
+      "uncapped_noisy_alive": "1 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "56234": {
@@ -2422,7 +2422,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "3 of 3",
+      "uncapped_noisy_alive": "10 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "100000": {
@@ -2474,7 +2474,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "3 of 3",
+      "uncapped_noisy_alive": "10 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "1000000": {
@@ -2543,22 +2543,22 @@
      },
      "56234": {
       "pulse_rms_over_cap": [
-       7300.0,
-       8400.0
+       6900.0,
+       9000.0
       ],
       "pulse_max_over_cap": [
-       22000.0,
-       27000.0
+       20000.0,
+       31000.0
       ]
      },
      "100000": {
       "pulse_rms_over_cap": [
        12000.0,
-       14000.0
+       16000.0
       ],
       "pulse_max_over_cap": [
-       36000.0,
-       41000.0
+       35000.0,
+       51000.0
       ]
      },
      "300000": {
@@ -2648,7 +2648,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "0 of 3",
+      "uncapped_noisy_alive": "0 of 10",
       "verdict": "lost with noise; quiet twin held under the same cap"
      },
      "31623": {
@@ -2700,7 +2700,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "1 of 3",
+      "uncapped_noisy_alive": "1 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "56234": {
@@ -2752,7 +2752,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "3 of 3",
+      "uncapped_noisy_alive": "10 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "100000": {
@@ -2804,7 +2804,7 @@
         }
        ]
       },
-      "uncapped_noisy_alive": "3 of 3",
+      "uncapped_noisy_alive": "10 of 10",
       "verdict": "lost: the cap alone loses the quiet twin"
      },
      "1000000": {
@@ -2873,22 +2873,22 @@
      },
      "56234": {
       "pulse_rms_over_cap": [
-       59.0,
-       68.0
+       56.0,
+       73.0
       ],
       "pulse_max_over_cap": [
-       180.0,
-       220.0
+       160.0,
+       250.0
       ]
      },
      "100000": {
       "pulse_rms_over_cap": [
-       100.0,
-       110.0
+       95.0,
+       130.0
       ],
       "pulse_max_over_cap": [
-       290.0,
-       330.0
+       280.0,
+       410.0
       ]
      },
      "300000": {

@@ -687,3 +687,10 @@ What changed
 Caveats carried forward: one-mode measurement model with kicks confined to that mode (a floor, not a detector
 model); M_eff unknown beyond the phantom kinetic term; flat-space quantum inequality for one free field; T = 100–300 b
 only; 3–5 seeds per point; the browser replays use their own noise and are not twin-subtracted.
+
+Follow-up (Dec 10): 10 seeds per tuning at the unsettled radii (`piece3_review_runs.py X`). Stiff tuning: 0/10
+open at 31,623 (9 blew open, 1 collapsed) and at 56,234 (all blew open); 10/10 open at 100,000, ending 4–14%
+larger (median 9%; quiet twin 1.2%). Default tuning: 1/10 open at 31,623; 10/10 at 56,234 (grew 10–19%) and
+100,000 (5–6%). Totals, stiff: 65 lost (62 blew open, 3 collapsed), 25 open. All live validators rerun after the
+worker's blown-open fix: validate.js, validate2.js, validate_probe.js, validate_transit.js, validate_worker.js and
+validate_quantum.js pass and still match Python.
