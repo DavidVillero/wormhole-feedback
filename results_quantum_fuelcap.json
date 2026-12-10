@@ -1,0 +1,2928 @@
+{
+ "what": "Scenario A. The same runs with the controller's pulses capped at the flat-space quantum-inequality allowance for each radius and sampling time f b: a <= (0.489/f^2)^2 (l_P/b)^2 / 12.6. Noise-free twins carry the same cap.",
+ "cannot_show": "The background phantom field stays classical. It needs more negative energy than the same allowance for b > 0.489/f^2 l_P (5.4, 49, 543 l_P at f = 0.3, 0.1, 0.03), and no simulation of this field can enforce that. So a surviving run here would not be a wormhole that obeys the fuel rule; it would only be a controller that does. The quiet twin's need for pulses is set by the grid's own error, which does not shrink with b, so where the cap is far below it the twin is lost too and the loss says nothing about quantum noise.",
+ "background_ceiling_planck_by_f": {
+  "0.3": 5.429,
+  "0.1": 48.86,
+  "0.03": 542.9
+ },
+ "cap_formula": "a_max = min(0.02, (0.489/f^2)^2 / (12.6 b^2)), b in l_P; 0.02 is the controller's built-in limit",
+ "tunings": {
+  "stiff (WH_WR=100)": {
+   "f=0.3": {
+    "cap_not_binding_below_planck": 10.8,
+    "largest_radius_where_capped_quiet_twin_held": 100,
+    "capped_noisy_runs": 27,
+    "capped_noisy_runs_held": 0,
+    "by_radius_planck": {
+     "30": {
+      "pulse_cap": 0.0026,
+      "cap_in_units_of_ell": 0.078,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 0,
+       "decisions": 356,
+       "pulse_max": 0.000483
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         15.27,
+         16.59
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 16.59,
+         "lasted_under_measurement": 5.59,
+         "max_radius_change": 0.984,
+         "pulse_rms": null,
+         "pulse_max": 0.0026,
+         "decisions": 22,
+         "saturated": 21,
+         "a_max": 0.0026
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 15.27,
+         "lasted_under_measurement": 4.27,
+         "max_radius_change": 0.992,
+         "pulse_rms": null,
+         "pulse_max": 0.0026,
+         "decisions": 17,
+         "saturated": 16,
+         "a_max": 0.0026
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 15.67,
+         "lasted_under_measurement": 4.67,
+         "max_radius_change": 0.99,
+         "pulse_rms": null,
+         "pulse_max": 0.0026,
+         "decisions": 18,
+         "saturated": 17,
+         "a_max": 0.0026
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 5",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "100": {
+      "pulse_cap": 0.000234,
+      "cap_in_units_of_ell": 0.0234,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 3,
+       "decisions": 356,
+       "pulse_max": 0.000234
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         16.51,
+         17.14
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 17.14,
+         "lasted_under_measurement": 6.14,
+         "max_radius_change": 0.984,
+         "pulse_rms": null,
+         "pulse_max": 0.000234,
+         "decisions": 24,
+         "saturated": 24,
+         "a_max": 0.000234
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 16.51,
+         "lasted_under_measurement": 5.51,
+         "max_radius_change": 0.995,
+         "pulse_rms": null,
+         "pulse_max": 0.000234,
+         "decisions": 22,
+         "saturated": 22,
+         "a_max": 0.000234
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 16.76,
+         "lasted_under_measurement": 5.76,
+         "max_radius_change": 0.996,
+         "pulse_rms": null,
+         "pulse_max": 0.000234,
+         "decisions": 23,
+         "saturated": 23,
+         "a_max": 0.000234
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 5",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "300": {
+      "pulse_cap": 2.6e-05,
+      "cap_in_units_of_ell": 0.0078,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 21.64,
+       "saturated": 42,
+       "decisions": 42,
+       "pulse_max": 2.6e-05
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         17.55,
+         18.0
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 18.0,
+         "lasted_under_measurement": 7.0,
+         "max_radius_change": 0.976,
+         "pulse_rms": null,
+         "pulse_max": 2.6e-05,
+         "decisions": 27,
+         "saturated": 27,
+         "a_max": 2.6e-05
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 17.55,
+         "lasted_under_measurement": 6.55,
+         "max_radius_change": 0.978,
+         "pulse_rms": null,
+         "pulse_max": 2.6e-05,
+         "decisions": 26,
+         "saturated": 26,
+         "a_max": 2.6e-05
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 17.7,
+         "lasted_under_measurement": 6.7,
+         "max_radius_change": 0.975,
+         "pulse_rms": null,
+         "pulse_max": 2.6e-05,
+         "decisions": 26,
+         "saturated": 26,
+         "a_max": 2.6e-05
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 5",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "1000": {
+      "pulse_cap": 2.34e-06,
+      "cap_in_units_of_ell": 0.00234,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 22.35,
+       "saturated": 44,
+       "decisions": 45,
+       "pulse_max": 2.34e-06
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         18.6,
+         19.0
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 19.0,
+         "lasted_under_measurement": 8.0,
+         "max_radius_change": 0.978,
+         "pulse_rms": null,
+         "pulse_max": 2.34e-06,
+         "decisions": 31,
+         "saturated": 31,
+         "a_max": 2.34e-06
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 18.6,
+         "lasted_under_measurement": 7.6,
+         "max_radius_change": 0.977,
+         "pulse_rms": null,
+         "pulse_max": 2.34e-06,
+         "decisions": 30,
+         "saturated": 30,
+         "a_max": 2.34e-06
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 18.72,
+         "lasted_under_measurement": 7.72,
+         "max_radius_change": 0.99,
+         "pulse_rms": null,
+         "pulse_max": 2.34e-06,
+         "decisions": 30,
+         "saturated": 30,
+         "a_max": 2.34e-06
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 5",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "10000": {
+      "pulse_cap": 2.34e-08,
+      "cap_in_units_of_ell": 0.000234,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 26.1,
+       "saturated": 60,
+       "decisions": 60,
+       "pulse_max": 2.34e-08
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         20.56,
+         20.95
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 20.95,
+         "lasted_under_measurement": 9.95,
+         "max_radius_change": 0.981,
+         "pulse_rms": 2.34e-08,
+         "pulse_max": 2.34e-08,
+         "decisions": 39,
+         "saturated": 39,
+         "a_max": 2.34e-08
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 20.56,
+         "lasted_under_measurement": 9.56,
+         "max_radius_change": 0.998,
+         "pulse_rms": 2.34e-08,
+         "pulse_max": 2.34e-08,
+         "decisions": 38,
+         "saturated": 38,
+         "a_max": 2.34e-08
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 20.67,
+         "lasted_under_measurement": 9.67,
+         "max_radius_change": 0.989,
+         "pulse_rms": 2.34e-08,
+         "pulse_max": 2.34e-08,
+         "decisions": 38,
+         "saturated": 38,
+         "a_max": 2.34e-08
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "31623": {
+      "pulse_cap": 2.34e-09,
+      "cap_in_units_of_ell": 7.4e-05,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 28.05,
+       "saturated": 68,
+       "decisions": 68,
+       "pulse_max": 2.34e-09
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         21.54,
+         21.91
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 21.91,
+         "lasted_under_measurement": 10.9,
+         "max_radius_change": 0.994,
+         "pulse_rms": 2.34e-09,
+         "pulse_max": 2.34e-09,
+         "decisions": 43,
+         "saturated": 43,
+         "a_max": 2.34e-09
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 21.54,
+         "lasted_under_measurement": 10.5,
+         "max_radius_change": 0.985,
+         "pulse_rms": 2.34e-09,
+         "pulse_max": 2.34e-09,
+         "decisions": 42,
+         "saturated": 42,
+         "a_max": 2.34e-09
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 21.65,
+         "lasted_under_measurement": 10.6,
+         "max_radius_change": 0.977,
+         "pulse_rms": 2.34e-09,
+         "pulse_max": 2.34e-09,
+         "decisions": 42,
+         "saturated": 42,
+         "a_max": 2.34e-09
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "56234": {
+      "pulse_cap": 7.4e-10,
+      "cap_in_units_of_ell": 4.16e-05,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 29.02,
+       "saturated": 72,
+       "decisions": 72,
+       "pulse_max": 7.4e-10
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         22.02,
+         22.4
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.4,
+         "lasted_under_measurement": 11.4,
+         "max_radius_change": 0.975,
+         "pulse_rms": 7.4e-10,
+         "pulse_max": 7.4e-10,
+         "decisions": 45,
+         "saturated": 45,
+         "a_max": 7.4e-10
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 22.02,
+         "lasted_under_measurement": 11.0,
+         "max_radius_change": 0.992,
+         "pulse_rms": 7.4e-10,
+         "pulse_max": 7.4e-10,
+         "decisions": 44,
+         "saturated": 44,
+         "a_max": 7.4e-10
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 22.14,
+         "lasted_under_measurement": 11.1,
+         "max_radius_change": 0.983,
+         "pulse_rms": 7.4e-10,
+         "pulse_max": 7.4e-10,
+         "decisions": 44,
+         "saturated": 44,
+         "a_max": 7.4e-10
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "100000": {
+      "pulse_cap": 2.34e-10,
+      "cap_in_units_of_ell": 2.34e-05,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 29.99,
+       "saturated": 75,
+       "decisions": 75,
+       "pulse_max": 2.34e-10
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         22.51,
+         22.89
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.89,
+         "lasted_under_measurement": 11.9,
+         "max_radius_change": 0.981,
+         "pulse_rms": 2.34e-10,
+         "pulse_max": 2.34e-10,
+         "decisions": 47,
+         "saturated": 47,
+         "a_max": 2.34e-10
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 22.51,
+         "lasted_under_measurement": 11.5,
+         "max_radius_change": 0.998,
+         "pulse_rms": 2.34e-10,
+         "pulse_max": 2.34e-10,
+         "decisions": 46,
+         "saturated": 46,
+         "a_max": 2.34e-10
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 22.62,
+         "lasted_under_measurement": 11.6,
+         "max_radius_change": 0.99,
+         "pulse_rms": 2.34e-10,
+         "pulse_max": 2.34e-10,
+         "decisions": 46,
+         "saturated": 46,
+         "a_max": 2.34e-10
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "10 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "1000000": {
+      "pulse_cap": 2.34e-12,
+      "cap_in_units_of_ell": 2.34e-06,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 33.24,
+       "saturated": 88,
+       "decisions": 88,
+       "pulse_max": 2.34e-12
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         24.46,
+         24.84
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 24.84,
+         "lasted_under_measurement": 13.8,
+         "max_radius_change": 0.982,
+         "pulse_rms": 2.34e-12,
+         "pulse_max": 2.34e-12,
+         "decisions": 55,
+         "saturated": 55,
+         "a_max": 2.34e-12
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 24.46,
+         "lasted_under_measurement": 13.5,
+         "max_radius_change": 0.998,
+         "pulse_rms": 2.34e-12,
+         "pulse_max": 2.34e-12,
+         "decisions": 53,
+         "saturated": 53,
+         "a_max": 2.34e-12
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 24.57,
+         "lasted_under_measurement": 13.6,
+         "max_radius_change": 0.99,
+         "pulse_rms": 2.34e-12,
+         "pulse_max": 2.34e-12,
+         "decisions": 54,
+         "saturated": 54,
+         "a_max": 2.34e-12
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "5 of 5",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     }
+    },
+    "uncapped_runs_still_open_at_100_pulses_over_this_allowance": {
+     "100000": {
+      "pulse_rms_over_cap": [
+       4400000.0,
+       6000000.0
+      ],
+      "pulse_max_over_cap": [
+       11000000.0,
+       20000000.0
+      ]
+     },
+     "300000": {
+      "pulse_rms_over_cap": [
+       13000000.0,
+       17000000.0
+      ],
+      "pulse_max_over_cap": [
+       39000000.0,
+       55000000.0
+      ]
+     },
+     "1000000": {
+      "pulse_rms_over_cap": [
+       42000000.0,
+       57000000.0
+      ],
+      "pulse_max_over_cap": [
+       190000000.0,
+       210000000.0
+      ]
+     },
+     "10000000": {
+      "pulse_rms_over_cap": [
+       500000000.0,
+       630000000.0
+      ],
+      "pulse_max_over_cap": [
+       20000000000.0,
+       21000000000.0
+      ]
+     }
+    }
+   },
+   "f=0.1": {
+    "cap_not_binding_below_planck": 97.3,
+    "largest_radius_where_capped_quiet_twin_held": 1000,
+    "capped_noisy_runs": 24,
+    "capped_noisy_runs_held": 0,
+    "by_radius_planck": {
+     "100": {
+      "pulse_cap": 0.0189,
+      "cap_in_units_of_ell": 1.89,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 0,
+       "decisions": 356,
+       "pulse_max": 0.000483
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         14.61,
+         14.76
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 14.69,
+         "lasted_under_measurement": 3.69,
+         "max_radius_change": 0.972,
+         "pulse_rms": null,
+         "pulse_max": 0.0189,
+         "decisions": 14,
+         "saturated": 12,
+         "a_max": 0.0189
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 14.61,
+         "lasted_under_measurement": 3.61,
+         "max_radius_change": 0.999,
+         "pulse_rms": null,
+         "pulse_max": 0.0189,
+         "decisions": 14,
+         "saturated": 12,
+         "a_max": 0.0189
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 14.76,
+         "lasted_under_measurement": 3.76,
+         "max_radius_change": 0.998,
+         "pulse_rms": null,
+         "pulse_max": 0.0189,
+         "decisions": 15,
+         "saturated": 14,
+         "a_max": 0.0189
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 5",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "300": {
+      "pulse_cap": 0.00211,
+      "cap_in_units_of_ell": 0.632,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 0,
+       "decisions": 356,
+       "pulse_max": 0.000483
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 1,
+        "expanded": 2,
+        "t_lost_range": [
+         17.05,
+         17.7
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "collapse",
+         "t_lost": 17.05,
+         "lasted_under_measurement": 6.05,
+         "max_radius_change": 0.443,
+         "pulse_rms": null,
+         "pulse_max": 0.00211,
+         "decisions": 24,
+         "saturated": 23,
+         "a_max": 0.00211
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 17.16,
+         "lasted_under_measurement": 6.16,
+         "max_radius_change": 0.999,
+         "pulse_rms": null,
+         "pulse_max": 0.00211,
+         "decisions": 24,
+         "saturated": 23,
+         "a_max": 0.00211
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 17.7,
+         "lasted_under_measurement": 6.7,
+         "max_radius_change": 0.976,
+         "pulse_rms": null,
+         "pulse_max": 0.00211,
+         "decisions": 26,
+         "saturated": 24,
+         "a_max": 0.00211
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 5",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "1000": {
+      "pulse_cap": 0.000189,
+      "cap_in_units_of_ell": 0.189,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 3,
+       "decisions": 356,
+       "pulse_max": 0.000189
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         18.32,
+         19.41
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 19.41,
+         "lasted_under_measurement": 8.41,
+         "max_radius_change": 0.998,
+         "pulse_rms": null,
+         "pulse_max": 0.000189,
+         "decisions": 33,
+         "saturated": 33,
+         "a_max": 0.000189
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 18.32,
+         "lasted_under_measurement": 7.32,
+         "max_radius_change": 0.992,
+         "pulse_rms": null,
+         "pulse_max": 0.000189,
+         "decisions": 29,
+         "saturated": 29,
+         "a_max": 0.000189
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 18.36,
+         "lasted_under_measurement": 7.36,
+         "max_radius_change": 0.997,
+         "pulse_rms": null,
+         "pulse_max": 0.000189,
+         "decisions": 29,
+         "saturated": 28,
+         "a_max": 0.000189
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 5",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "10000": {
+      "pulse_cap": 1.89e-06,
+      "cap_in_units_of_ell": 0.0189,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 22.51,
+       "saturated": 46,
+       "decisions": 46,
+       "pulse_max": 1.89e-06
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         20.51,
+         20.97
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 20.97,
+         "lasted_under_measurement": 9.97,
+         "max_radius_change": 0.99,
+         "pulse_rms": 1.89e-06,
+         "pulse_max": 1.89e-06,
+         "decisions": 39,
+         "saturated": 39,
+         "a_max": 1.89e-06
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 20.51,
+         "lasted_under_measurement": 9.51,
+         "max_radius_change": 0.994,
+         "pulse_rms": 1.89e-06,
+         "pulse_max": 1.89e-06,
+         "decisions": 38,
+         "saturated": 38,
+         "a_max": 1.89e-06
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 20.62,
+         "lasted_under_measurement": 9.62,
+         "max_radius_change": 0.993,
+         "pulse_rms": 1.89e-06,
+         "pulse_max": 1.89e-06,
+         "decisions": 38,
+         "saturated": 38,
+         "a_max": 1.89e-06
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "31623": {
+      "pulse_cap": 1.89e-07,
+      "cap_in_units_of_ell": 0.00599,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 24.35,
+       "saturated": 53,
+       "decisions": 53,
+       "pulse_max": 1.89e-07
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         21.51,
+         21.91
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 21.91,
+         "lasted_under_measurement": 10.9,
+         "max_radius_change": 0.998,
+         "pulse_rms": 1.89e-07,
+         "pulse_max": 1.89e-07,
+         "decisions": 43,
+         "saturated": 43,
+         "a_max": 1.89e-07
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 21.51,
+         "lasted_under_measurement": 10.5,
+         "max_radius_change": 0.994,
+         "pulse_rms": 1.89e-07,
+         "pulse_max": 1.89e-07,
+         "decisions": 42,
+         "saturated": 42,
+         "a_max": 1.89e-07
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 21.64,
+         "lasted_under_measurement": 10.6,
+         "max_radius_change": 0.986,
+         "pulse_rms": 1.89e-07,
+         "pulse_max": 1.89e-07,
+         "decisions": 42,
+         "saturated": 42,
+         "a_max": 1.89e-07
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "56234": {
+      "pulse_cap": 5.99e-08,
+      "cap_in_units_of_ell": 0.00337,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 25.31,
+       "saturated": 57,
+       "decisions": 57,
+       "pulse_max": 5.99e-08
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         22.01,
+         22.39
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.39,
+         "lasted_under_measurement": 11.4,
+         "max_radius_change": 0.986,
+         "pulse_rms": 5.99e-08,
+         "pulse_max": 5.99e-08,
+         "decisions": 45,
+         "saturated": 45,
+         "a_max": 5.99e-08
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 22.01,
+         "lasted_under_measurement": 11.0,
+         "max_radius_change": 0.997,
+         "pulse_rms": 5.99e-08,
+         "pulse_max": 5.99e-08,
+         "decisions": 44,
+         "saturated": 44,
+         "a_max": 5.99e-08
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 22.12,
+         "lasted_under_measurement": 11.1,
+         "max_radius_change": 0.99,
+         "pulse_rms": 5.99e-08,
+         "pulse_max": 5.99e-08,
+         "decisions": 44,
+         "saturated": 44,
+         "a_max": 5.99e-08
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "100000": {
+      "pulse_cap": 1.89e-08,
+      "cap_in_units_of_ell": 0.00189,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 26.27,
+       "saturated": 61,
+       "decisions": 61,
+       "pulse_max": 1.89e-08
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         22.5,
+         22.87
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.87,
+         "lasted_under_measurement": 11.9,
+         "max_radius_change": 0.989,
+         "pulse_rms": 1.89e-08,
+         "pulse_max": 1.89e-08,
+         "decisions": 47,
+         "saturated": 47,
+         "a_max": 1.89e-08
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 22.5,
+         "lasted_under_measurement": 11.5,
+         "max_radius_change": 0.977,
+         "pulse_rms": 1.89e-08,
+         "pulse_max": 1.89e-08,
+         "decisions": 45,
+         "saturated": 45,
+         "a_max": 1.89e-08
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 22.62,
+         "lasted_under_measurement": 11.6,
+         "max_radius_change": 0.994,
+         "pulse_rms": 1.89e-08,
+         "pulse_max": 1.89e-08,
+         "decisions": 46,
+         "saturated": 46,
+         "a_max": 1.89e-08
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "10 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "1000000": {
+      "pulse_cap": 1.89e-10,
+      "cap_in_units_of_ell": 0.000189,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 30.16,
+       "saturated": 76,
+       "decisions": 76,
+       "pulse_max": 1.89e-10
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         24.46,
+         24.84
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 24.84,
+         "lasted_under_measurement": 13.8,
+         "max_radius_change": 0.983,
+         "pulse_rms": 1.89e-10,
+         "pulse_max": 1.89e-10,
+         "decisions": 55,
+         "saturated": 55,
+         "a_max": 1.89e-10
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 24.46,
+         "lasted_under_measurement": 13.5,
+         "max_radius_change": 0.999,
+         "pulse_rms": 1.89e-10,
+         "pulse_max": 1.89e-10,
+         "decisions": 53,
+         "saturated": 53,
+         "a_max": 1.89e-10
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 24.57,
+         "lasted_under_measurement": 13.6,
+         "max_radius_change": 0.991,
+         "pulse_rms": 1.89e-10,
+         "pulse_max": 1.89e-10,
+         "decisions": 54,
+         "saturated": 54,
+         "a_max": 1.89e-10
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "5 of 5",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     }
+    },
+    "uncapped_runs_still_open_at_100_pulses_over_this_allowance": {
+     "100000": {
+      "pulse_rms_over_cap": [
+       54000.0,
+       74000.0
+      ],
+      "pulse_max_over_cap": [
+       140000.0,
+       240000.0
+      ]
+     },
+     "300000": {
+      "pulse_rms_over_cap": [
+       160000.0,
+       210000.0
+      ],
+      "pulse_max_over_cap": [
+       480000.0,
+       680000.0
+      ]
+     },
+     "1000000": {
+      "pulse_rms_over_cap": [
+       520000.0,
+       710000.0
+      ],
+      "pulse_max_over_cap": [
+       2300000.0,
+       2600000.0
+      ]
+     },
+     "10000000": {
+      "pulse_rms_over_cap": [
+       6100000.0,
+       7800000.0
+      ],
+      "pulse_max_over_cap": [
+       250000000.0,
+       260000000.0
+      ]
+     }
+    }
+   },
+   "f=0.03": {
+    "cap_not_binding_below_planck": 1080.0,
+    "largest_radius_where_capped_quiet_twin_held": 10000,
+    "capped_noisy_runs": 15,
+    "capped_noisy_runs_held": 0,
+    "by_radius_planck": {
+     "10000": {
+      "pulse_cap": 0.000234,
+      "cap_in_units_of_ell": 2.34,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 3,
+       "decisions": 356,
+       "pulse_max": 0.000234
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         19.49,
+         26.79
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 26.79,
+         "lasted_under_measurement": 15.8,
+         "max_radius_change": 0.982,
+         "pulse_rms": 0.000234,
+         "pulse_max": 0.000234,
+         "decisions": 63,
+         "saturated": 62,
+         "a_max": 0.000234
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 19.49,
+         "lasted_under_measurement": 8.49,
+         "max_radius_change": 0.985,
+         "pulse_rms": null,
+         "pulse_max": 0.000234,
+         "decisions": 33,
+         "saturated": 33,
+         "a_max": 0.000234
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 20.67,
+         "lasted_under_measurement": 9.67,
+         "max_radius_change": 0.988,
+         "pulse_rms": 0.000234,
+         "pulse_max": 0.000234,
+         "decisions": 38,
+         "saturated": 37,
+         "a_max": 0.000234
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "31623": {
+      "pulse_cap": 2.34e-05,
+      "cap_in_units_of_ell": 0.74,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 21.72,
+       "saturated": 42,
+       "decisions": 42,
+       "pulse_max": 2.34e-05
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         20.71,
+         22.67
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.67,
+         "lasted_under_measurement": 11.7,
+         "max_radius_change": 0.988,
+         "pulse_rms": 2.34e-05,
+         "pulse_max": 2.34e-05,
+         "decisions": 46,
+         "saturated": 45,
+         "a_max": 2.34e-05
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 20.91,
+         "lasted_under_measurement": 9.91,
+         "max_radius_change": 0.998,
+         "pulse_rms": 2.34e-05,
+         "pulse_max": 2.34e-05,
+         "decisions": 39,
+         "saturated": 38,
+         "a_max": 2.34e-05
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 20.71,
+         "lasted_under_measurement": 9.71,
+         "max_radius_change": 0.994,
+         "pulse_rms": 2.34e-05,
+         "pulse_max": 2.34e-05,
+         "decisions": 38,
+         "saturated": 38,
+         "a_max": 2.34e-05
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "56234": {
+      "pulse_cap": 7.4e-06,
+      "cap_in_units_of_ell": 0.416,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 21.74,
+       "saturated": 41,
+       "decisions": 42,
+       "pulse_max": 7.4e-06
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         21.34,
+         21.92
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 21.92,
+         "lasted_under_measurement": 10.9,
+         "max_radius_change": 0.991,
+         "pulse_rms": 7.4e-06,
+         "pulse_max": 7.4e-06,
+         "decisions": 43,
+         "saturated": 41,
+         "a_max": 7.4e-06
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 21.37,
+         "lasted_under_measurement": 10.4,
+         "max_radius_change": 0.988,
+         "pulse_rms": 7.4e-06,
+         "pulse_max": 7.4e-06,
+         "decisions": 41,
+         "saturated": 41,
+         "a_max": 7.4e-06
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 21.34,
+         "lasted_under_measurement": 10.3,
+         "max_radius_change": 0.987,
+         "pulse_rms": 7.4e-06,
+         "pulse_max": 7.4e-06,
+         "decisions": 41,
+         "saturated": 41,
+         "a_max": 7.4e-06
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "100000": {
+      "pulse_cap": 2.34e-06,
+      "cap_in_units_of_ell": 0.234,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 22.35,
+       "saturated": 44,
+       "decisions": 45,
+       "pulse_max": 2.34e-06
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         21.85,
+         22.01
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.01,
+         "lasted_under_measurement": 11.0,
+         "max_radius_change": 0.998,
+         "pulse_rms": 2.34e-06,
+         "pulse_max": 2.34e-06,
+         "decisions": 44,
+         "saturated": 44,
+         "a_max": 2.34e-06
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 21.85,
+         "lasted_under_measurement": 10.8,
+         "max_radius_change": 0.975,
+         "pulse_rms": 2.34e-06,
+         "pulse_max": 2.34e-06,
+         "decisions": 43,
+         "saturated": 43,
+         "a_max": 2.34e-06
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 22.01,
+         "lasted_under_measurement": 11.0,
+         "max_radius_change": 0.996,
+         "pulse_rms": 2.34e-06,
+         "pulse_max": 2.34e-06,
+         "decisions": 44,
+         "saturated": 43,
+         "a_max": 2.34e-06
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "10 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "1000000": {
+      "pulse_cap": 2.34e-08,
+      "cap_in_units_of_ell": 0.0234,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 26.1,
+       "saturated": 60,
+       "decisions": 60,
+       "pulse_max": 2.34e-08
+      },
+      "noisy": {
+       "summary": {
+        "runs": 3,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 3,
+        "t_lost_range": [
+         24.35,
+         24.67
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 24.67,
+         "lasted_under_measurement": 13.7,
+         "max_radius_change": 0.992,
+         "pulse_rms": 2.34e-08,
+         "pulse_max": 2.34e-08,
+         "decisions": 54,
+         "saturated": 54,
+         "a_max": 2.34e-08
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 24.35,
+         "lasted_under_measurement": 13.3,
+         "max_radius_change": 0.979,
+         "pulse_rms": 2.34e-08,
+         "pulse_max": 2.34e-08,
+         "decisions": 53,
+         "saturated": 53,
+         "a_max": 2.34e-08
+        },
+        {
+         "seed": 3,
+         "outcome": "expand",
+         "t_lost": 24.45,
+         "lasted_under_measurement": 13.4,
+         "max_radius_change": 0.979,
+         "pulse_rms": 2.34e-08,
+         "pulse_max": 2.34e-08,
+         "decisions": 53,
+         "saturated": 53,
+         "a_max": 2.34e-08
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "5 of 5",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     }
+    },
+    "uncapped_runs_still_open_at_100_pulses_over_this_allowance": {
+     "100000": {
+      "pulse_rms_over_cap": [
+       440.0,
+       600.0
+      ],
+      "pulse_max_over_cap": [
+       1100.0,
+       2000.0
+      ]
+     },
+     "300000": {
+      "pulse_rms_over_cap": [
+       1300.0,
+       1700.0
+      ],
+      "pulse_max_over_cap": [
+       3900.0,
+       5500.0
+      ]
+     },
+     "1000000": {
+      "pulse_rms_over_cap": [
+       4200.0,
+       5700.0
+      ],
+      "pulse_max_over_cap": [
+       19000.0,
+       21000.0
+      ]
+     },
+     "10000000": {
+      "pulse_rms_over_cap": [
+       50000.0,
+       63000.0
+      ],
+      "pulse_max_over_cap": [
+       2000000.0,
+       2100000.0
+      ]
+     }
+    }
+   }
+  },
+  "default (WH_WR=1)": {
+   "f=0.3": {
+    "cap_not_binding_below_planck": 10.8,
+    "largest_radius_where_capped_quiet_twin_held": 100,
+    "capped_noisy_runs": 18,
+    "capped_noisy_runs_held": 0,
+    "by_radius_planck": {
+     "30": {
+      "pulse_cap": 0.0026,
+      "cap_in_units_of_ell": 0.078,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 0,
+       "decisions": 356,
+       "pulse_max": 6.62e-05
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         15.27,
+         16.61
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 16.61,
+         "lasted_under_measurement": 5.61,
+         "max_radius_change": 0.997,
+         "pulse_rms": null,
+         "pulse_max": 0.0026,
+         "decisions": 22,
+         "saturated": 21,
+         "a_max": 0.0026
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 15.27,
+         "lasted_under_measurement": 4.27,
+         "max_radius_change": 0.988,
+         "pulse_rms": null,
+         "pulse_max": 0.0026,
+         "decisions": 17,
+         "saturated": 16,
+         "a_max": 0.0026
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 3",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "100": {
+      "pulse_cap": 0.000234,
+      "cap_in_units_of_ell": 0.0234,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 0,
+       "decisions": 356,
+       "pulse_max": 6.62e-05
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         16.54,
+         17.17
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 17.17,
+         "lasted_under_measurement": 6.17,
+         "max_radius_change": 0.989,
+         "pulse_rms": null,
+         "pulse_max": 0.000234,
+         "decisions": 24,
+         "saturated": 23,
+         "a_max": 0.000234
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 16.54,
+         "lasted_under_measurement": 5.54,
+         "max_radius_change": 0.983,
+         "pulse_rms": null,
+         "pulse_max": 0.000234,
+         "decisions": 22,
+         "saturated": 21,
+         "a_max": 0.000234
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 3",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "300": {
+      "pulse_cap": 2.6e-05,
+      "cap_in_units_of_ell": 0.0078,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "collapse",
+       "t_lost": 88.75,
+       "saturated": 45,
+       "decisions": 310,
+       "pulse_max": 2.6e-05
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         17.55,
+         18.0
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 18.0,
+         "lasted_under_measurement": 7.0,
+         "max_radius_change": 0.976,
+         "pulse_rms": null,
+         "pulse_max": 2.6e-05,
+         "decisions": 27,
+         "saturated": 27,
+         "a_max": 2.6e-05
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 17.55,
+         "lasted_under_measurement": 6.55,
+         "max_radius_change": 0.978,
+         "pulse_rms": null,
+         "pulse_max": 2.6e-05,
+         "decisions": 26,
+         "saturated": 26,
+         "a_max": 2.6e-05
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 3",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "1000": {
+      "pulse_cap": 2.34e-06,
+      "cap_in_units_of_ell": 0.00234,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 22.49,
+       "saturated": 44,
+       "decisions": 45,
+       "pulse_max": 2.34e-06
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         18.6,
+         19.0
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 19.0,
+         "lasted_under_measurement": 8.0,
+         "max_radius_change": 0.978,
+         "pulse_rms": null,
+         "pulse_max": 2.34e-06,
+         "decisions": 31,
+         "saturated": 31,
+         "a_max": 2.34e-06
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 18.6,
+         "lasted_under_measurement": 7.6,
+         "max_radius_change": 0.977,
+         "pulse_rms": null,
+         "pulse_max": 2.34e-06,
+         "decisions": 30,
+         "saturated": 30,
+         "a_max": 2.34e-06
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 3",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "10000": {
+      "pulse_cap": 2.34e-08,
+      "cap_in_units_of_ell": 0.000234,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 26.1,
+       "saturated": 60,
+       "decisions": 60,
+       "pulse_max": 2.34e-08
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         20.56,
+         20.95
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 20.95,
+         "lasted_under_measurement": 9.95,
+         "max_radius_change": 0.981,
+         "pulse_rms": 2.34e-08,
+         "pulse_max": 2.34e-08,
+         "decisions": 39,
+         "saturated": 39,
+         "a_max": 2.34e-08
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 20.56,
+         "lasted_under_measurement": 9.56,
+         "max_radius_change": 0.998,
+         "pulse_rms": 2.34e-08,
+         "pulse_max": 2.34e-08,
+         "decisions": 38,
+         "saturated": 38,
+         "a_max": 2.34e-08
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "31623": {
+      "pulse_cap": 2.34e-09,
+      "cap_in_units_of_ell": 7.4e-05,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 28.05,
+       "saturated": 68,
+       "decisions": 68,
+       "pulse_max": 2.34e-09
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         21.54,
+         21.91
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 21.91,
+         "lasted_under_measurement": 10.9,
+         "max_radius_change": 0.994,
+         "pulse_rms": 2.34e-09,
+         "pulse_max": 2.34e-09,
+         "decisions": 43,
+         "saturated": 43,
+         "a_max": 2.34e-09
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 21.54,
+         "lasted_under_measurement": 10.5,
+         "max_radius_change": 0.985,
+         "pulse_rms": 2.34e-09,
+         "pulse_max": 2.34e-09,
+         "decisions": 42,
+         "saturated": 42,
+         "a_max": 2.34e-09
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "1 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "56234": {
+      "pulse_cap": 7.4e-10,
+      "cap_in_units_of_ell": 4.16e-05,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 29.02,
+       "saturated": 72,
+       "decisions": 72,
+       "pulse_max": 7.4e-10
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         22.02,
+         22.4
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.4,
+         "lasted_under_measurement": 11.4,
+         "max_radius_change": 0.975,
+         "pulse_rms": 7.4e-10,
+         "pulse_max": 7.4e-10,
+         "decisions": 45,
+         "saturated": 45,
+         "a_max": 7.4e-10
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 22.02,
+         "lasted_under_measurement": 11.0,
+         "max_radius_change": 0.992,
+         "pulse_rms": 7.4e-10,
+         "pulse_max": 7.4e-10,
+         "decisions": 44,
+         "saturated": 44,
+         "a_max": 7.4e-10
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "10 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "100000": {
+      "pulse_cap": 2.34e-10,
+      "cap_in_units_of_ell": 2.34e-05,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 29.99,
+       "saturated": 75,
+       "decisions": 75,
+       "pulse_max": 2.34e-10
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         22.51,
+         22.89
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.89,
+         "lasted_under_measurement": 11.9,
+         "max_radius_change": 0.981,
+         "pulse_rms": 2.34e-10,
+         "pulse_max": 2.34e-10,
+         "decisions": 47,
+         "saturated": 47,
+         "a_max": 2.34e-10
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 22.51,
+         "lasted_under_measurement": 11.5,
+         "max_radius_change": 0.998,
+         "pulse_rms": 2.34e-10,
+         "pulse_max": 2.34e-10,
+         "decisions": 46,
+         "saturated": 46,
+         "a_max": 2.34e-10
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "10 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "1000000": {
+      "pulse_cap": 2.34e-12,
+      "cap_in_units_of_ell": 2.34e-06,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 33.24,
+       "saturated": 88,
+       "decisions": 88,
+       "pulse_max": 2.34e-12
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         24.46,
+         24.84
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 24.84,
+         "lasted_under_measurement": 13.8,
+         "max_radius_change": 0.982,
+         "pulse_rms": 2.34e-12,
+         "pulse_max": 2.34e-12,
+         "decisions": 55,
+         "saturated": 55,
+         "a_max": 2.34e-12
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 24.46,
+         "lasted_under_measurement": 13.5,
+         "max_radius_change": 0.998,
+         "pulse_rms": 2.34e-12,
+         "pulse_max": 2.34e-12,
+         "decisions": 53,
+         "saturated": 53,
+         "a_max": 2.34e-12
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "3 of 3",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     }
+    },
+    "uncapped_runs_still_open_at_100_pulses_over_this_allowance": {
+     "31623": {
+      "pulse_rms_over_cap": [
+       1200000.0,
+       1200000.0
+      ],
+      "pulse_max_over_cap": [
+       7300000.0,
+       7300000.0
+      ]
+     },
+     "56234": {
+      "pulse_rms_over_cap": [
+       560000.0,
+       730000.0
+      ],
+      "pulse_max_over_cap": [
+       1600000.0,
+       2500000.0
+      ]
+     },
+     "100000": {
+      "pulse_rms_over_cap": [
+       950000.0,
+       1300000.0
+      ],
+      "pulse_max_over_cap": [
+       2800000.0,
+       4100000.0
+      ]
+     },
+     "300000": {
+      "pulse_rms_over_cap": [
+       3100000.0,
+       3500000.0
+      ],
+      "pulse_max_over_cap": [
+       9300000.0,
+       10000000.0
+      ]
+     },
+     "1000000": {
+      "pulse_rms_over_cap": [
+       14000000.0,
+       15000000.0
+      ],
+      "pulse_max_over_cap": [
+       38000000.0,
+       41000000.0
+      ]
+     },
+     "10000000": {
+      "pulse_rms_over_cap": [
+       950000000.0,
+       950000000.0
+      ],
+      "pulse_max_over_cap": [
+       2700000000.0,
+       2900000000.0
+      ]
+     }
+    }
+   },
+   "f=0.1": {
+    "cap_not_binding_below_planck": 97.3,
+    "largest_radius_where_capped_quiet_twin_held": 1000,
+    "capped_noisy_runs": 16,
+    "capped_noisy_runs_held": 0,
+    "by_radius_planck": {
+     "100": {
+      "pulse_cap": 0.0189,
+      "cap_in_units_of_ell": 1.89,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 0,
+       "decisions": 356,
+       "pulse_max": 6.62e-05
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         14.27,
+         15.89
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 15.89,
+         "lasted_under_measurement": 4.89,
+         "max_radius_change": 0.984,
+         "pulse_rms": null,
+         "pulse_max": 0.0189,
+         "decisions": 19,
+         "saturated": 15,
+         "a_max": 0.0189
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 14.27,
+         "lasted_under_measurement": 3.27,
+         "max_radius_change": 0.983,
+         "pulse_rms": null,
+         "pulse_max": 0.0189,
+         "decisions": 13,
+         "saturated": 12,
+         "a_max": 0.0189
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 3",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "300": {
+      "pulse_cap": 0.00211,
+      "cap_in_units_of_ell": 0.632,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 0,
+       "decisions": 356,
+       "pulse_max": 6.62e-05
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         17.21,
+         20.45
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 20.45,
+         "lasted_under_measurement": 9.45,
+         "max_radius_change": 0.979,
+         "pulse_rms": 0.00211,
+         "pulse_max": 0.00211,
+         "decisions": 37,
+         "saturated": 36,
+         "a_max": 0.00211
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 17.21,
+         "lasted_under_measurement": 6.21,
+         "max_radius_change": 1.0,
+         "pulse_rms": null,
+         "pulse_max": 0.00211,
+         "decisions": 24,
+         "saturated": 23,
+         "a_max": 0.00211
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 3",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "1000": {
+      "pulse_cap": 0.000189,
+      "cap_in_units_of_ell": 0.189,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 0,
+       "decisions": 356,
+       "pulse_max": 6.62e-05
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         18.37,
+         19.72
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 19.72,
+         "lasted_under_measurement": 8.72,
+         "max_radius_change": 0.992,
+         "pulse_rms": null,
+         "pulse_max": 0.000189,
+         "decisions": 34,
+         "saturated": 33,
+         "a_max": 0.000189
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 18.37,
+         "lasted_under_measurement": 7.37,
+         "max_radius_change": 0.988,
+         "pulse_rms": null,
+         "pulse_max": 0.000189,
+         "decisions": 29,
+         "saturated": 28,
+         "a_max": 0.000189
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 3",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "10000": {
+      "pulse_cap": 1.89e-06,
+      "cap_in_units_of_ell": 0.0189,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 22.62,
+       "saturated": 46,
+       "decisions": 46,
+       "pulse_max": 1.89e-06
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         20.51,
+         20.97
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 20.97,
+         "lasted_under_measurement": 9.97,
+         "max_radius_change": 0.99,
+         "pulse_rms": 1.89e-06,
+         "pulse_max": 1.89e-06,
+         "decisions": 39,
+         "saturated": 39,
+         "a_max": 1.89e-06
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 20.51,
+         "lasted_under_measurement": 9.51,
+         "max_radius_change": 0.994,
+         "pulse_rms": 1.89e-06,
+         "pulse_max": 1.89e-06,
+         "decisions": 38,
+         "saturated": 38,
+         "a_max": 1.89e-06
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "31623": {
+      "pulse_cap": 1.89e-07,
+      "cap_in_units_of_ell": 0.00599,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 24.35,
+       "saturated": 53,
+       "decisions": 53,
+       "pulse_max": 1.89e-07
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         21.52,
+         21.92
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 21.92,
+         "lasted_under_measurement": 10.9,
+         "max_radius_change": 0.99,
+         "pulse_rms": 1.89e-07,
+         "pulse_max": 1.89e-07,
+         "decisions": 43,
+         "saturated": 43,
+         "a_max": 1.89e-07
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 21.52,
+         "lasted_under_measurement": 10.5,
+         "max_radius_change": 0.993,
+         "pulse_rms": 1.89e-07,
+         "pulse_max": 1.89e-07,
+         "decisions": 42,
+         "saturated": 42,
+         "a_max": 1.89e-07
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "1 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "56234": {
+      "pulse_cap": 5.99e-08,
+      "cap_in_units_of_ell": 0.00337,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 25.31,
+       "saturated": 57,
+       "decisions": 57,
+       "pulse_max": 5.99e-08
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         22.01,
+         22.4
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.4,
+         "lasted_under_measurement": 11.4,
+         "max_radius_change": 0.977,
+         "pulse_rms": 5.99e-08,
+         "pulse_max": 5.99e-08,
+         "decisions": 45,
+         "saturated": 45,
+         "a_max": 5.99e-08
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 22.01,
+         "lasted_under_measurement": 11.0,
+         "max_radius_change": 0.996,
+         "pulse_rms": 5.99e-08,
+         "pulse_max": 5.99e-08,
+         "decisions": 44,
+         "saturated": 44,
+         "a_max": 5.99e-08
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "10 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "100000": {
+      "pulse_cap": 1.89e-08,
+      "cap_in_units_of_ell": 0.00189,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 26.29,
+       "saturated": 61,
+       "decisions": 61,
+       "pulse_max": 1.89e-08
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         22.5,
+         22.87
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.87,
+         "lasted_under_measurement": 11.9,
+         "max_radius_change": 0.988,
+         "pulse_rms": 1.89e-08,
+         "pulse_max": 1.89e-08,
+         "decisions": 47,
+         "saturated": 47,
+         "a_max": 1.89e-08
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 22.5,
+         "lasted_under_measurement": 11.5,
+         "max_radius_change": 0.975,
+         "pulse_rms": 1.89e-08,
+         "pulse_max": 1.89e-08,
+         "decisions": 45,
+         "saturated": 45,
+         "a_max": 1.89e-08
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "10 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "1000000": {
+      "pulse_cap": 1.89e-10,
+      "cap_in_units_of_ell": 0.000189,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 30.16,
+       "saturated": 76,
+       "decisions": 76,
+       "pulse_max": 1.89e-10
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         24.46,
+         24.84
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 24.84,
+         "lasted_under_measurement": 13.8,
+         "max_radius_change": 0.983,
+         "pulse_rms": 1.89e-10,
+         "pulse_max": 1.89e-10,
+         "decisions": 55,
+         "saturated": 55,
+         "a_max": 1.89e-10
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 24.46,
+         "lasted_under_measurement": 13.5,
+         "max_radius_change": 0.999,
+         "pulse_rms": 1.89e-10,
+         "pulse_max": 1.89e-10,
+         "decisions": 53,
+         "saturated": 53,
+         "a_max": 1.89e-10
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "3 of 3",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     }
+    },
+    "uncapped_runs_still_open_at_100_pulses_over_this_allowance": {
+     "31623": {
+      "pulse_rms_over_cap": [
+       15000.0,
+       15000.0
+      ],
+      "pulse_max_over_cap": [
+       90000.0,
+       90000.0
+      ]
+     },
+     "56234": {
+      "pulse_rms_over_cap": [
+       6900.0,
+       9000.0
+      ],
+      "pulse_max_over_cap": [
+       20000.0,
+       31000.0
+      ]
+     },
+     "100000": {
+      "pulse_rms_over_cap": [
+       12000.0,
+       16000.0
+      ],
+      "pulse_max_over_cap": [
+       35000.0,
+       51000.0
+      ]
+     },
+     "300000": {
+      "pulse_rms_over_cap": [
+       38000.0,
+       43000.0
+      ],
+      "pulse_max_over_cap": [
+       120000.0,
+       130000.0
+      ]
+     },
+     "1000000": {
+      "pulse_rms_over_cap": [
+       170000.0,
+       180000.0
+      ],
+      "pulse_max_over_cap": [
+       470000.0,
+       500000.0
+      ]
+     },
+     "10000000": {
+      "pulse_rms_over_cap": [
+       12000000.0,
+       12000000.0
+      ],
+      "pulse_max_over_cap": [
+       34000000.0,
+       35000000.0
+      ]
+     }
+    }
+   },
+   "f=0.03": {
+    "cap_not_binding_below_planck": 1080.0,
+    "largest_radius_where_capped_quiet_twin_held": 10000,
+    "capped_noisy_runs": 10,
+    "capped_noisy_runs_held": 0,
+    "by_radius_planck": {
+     "10000": {
+      "pulse_cap": 0.000234,
+      "cap_in_units_of_ell": 2.34,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "alive",
+       "t_lost": null,
+       "saturated": 0,
+       "decisions": 356,
+       "pulse_max": 6.62e-05
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         20.62,
+         26.02
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 26.02,
+         "lasted_under_measurement": 15.0,
+         "max_radius_change": 0.99,
+         "pulse_rms": 0.000234,
+         "pulse_max": 0.000234,
+         "decisions": 60,
+         "saturated": 54,
+         "a_max": 0.000234
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 20.62,
+         "lasted_under_measurement": 9.62,
+         "max_radius_change": 0.987,
+         "pulse_rms": 0.000234,
+         "pulse_max": 0.000234,
+         "decisions": 38,
+         "saturated": 37,
+         "a_max": 0.000234
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "0 of 10",
+      "verdict": "lost with noise; quiet twin held under the same cap"
+     },
+     "31623": {
+      "pulse_cap": 2.34e-05,
+      "cap_in_units_of_ell": 0.74,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "collapse",
+       "t_lost": 80.4,
+       "saturated": 46,
+       "decisions": 277,
+       "pulse_max": 2.34e-05
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         21.04,
+         24.09
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 24.09,
+         "lasted_under_measurement": 13.1,
+         "max_radius_change": 0.983,
+         "pulse_rms": 2.34e-05,
+         "pulse_max": 2.34e-05,
+         "decisions": 52,
+         "saturated": 52,
+         "a_max": 2.34e-05
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 21.04,
+         "lasted_under_measurement": 10.0,
+         "max_radius_change": 0.984,
+         "pulse_rms": 2.34e-05,
+         "pulse_max": 2.34e-05,
+         "decisions": 40,
+         "saturated": 40,
+         "a_max": 2.34e-05
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "1 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "56234": {
+      "pulse_cap": 7.4e-06,
+      "cap_in_units_of_ell": 0.416,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 22.1,
+       "saturated": 43,
+       "decisions": 44,
+       "pulse_max": 7.4e-06
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         21.47,
+         22.45
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.45,
+         "lasted_under_measurement": 11.4,
+         "max_radius_change": 0.979,
+         "pulse_rms": 7.4e-06,
+         "pulse_max": 7.4e-06,
+         "decisions": 45,
+         "saturated": 43,
+         "a_max": 7.4e-06
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 21.47,
+         "lasted_under_measurement": 10.5,
+         "max_radius_change": 0.991,
+         "pulse_rms": 7.4e-06,
+         "pulse_max": 7.4e-06,
+         "decisions": 41,
+         "saturated": 41,
+         "a_max": 7.4e-06
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "10 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "100000": {
+      "pulse_cap": 2.34e-06,
+      "cap_in_units_of_ell": 0.234,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 22.49,
+       "saturated": 44,
+       "decisions": 45,
+       "pulse_max": 2.34e-06
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         22.09,
+         22.4
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 22.4,
+         "lasted_under_measurement": 11.4,
+         "max_radius_change": 0.975,
+         "pulse_rms": 2.34e-06,
+         "pulse_max": 2.34e-06,
+         "decisions": 45,
+         "saturated": 45,
+         "a_max": 2.34e-06
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 22.09,
+         "lasted_under_measurement": 11.1,
+         "max_radius_change": 0.982,
+         "pulse_rms": 2.34e-06,
+         "pulse_max": 2.34e-06,
+         "decisions": 44,
+         "saturated": 44,
+         "a_max": 2.34e-06
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "10 of 10",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     },
+     "1000000": {
+      "pulse_cap": 2.34e-08,
+      "cap_in_units_of_ell": 0.0234,
+      "background_within_allowance": false,
+      "quiet_twin": {
+       "outcome": "expand",
+       "t_lost": 26.1,
+       "saturated": 60,
+       "decisions": 60,
+       "pulse_max": 2.34e-08
+      },
+      "noisy": {
+       "summary": {
+        "runs": 2,
+        "alive_at_100": 0,
+        "collapsed": 0,
+        "expanded": 2,
+        "t_lost_range": [
+         24.35,
+         24.67
+        ]
+       },
+       "runs": [
+        {
+         "seed": 1,
+         "outcome": "expand",
+         "t_lost": 24.67,
+         "lasted_under_measurement": 13.7,
+         "max_radius_change": 0.991,
+         "pulse_rms": 2.34e-08,
+         "pulse_max": 2.34e-08,
+         "decisions": 54,
+         "saturated": 54,
+         "a_max": 2.34e-08
+        },
+        {
+         "seed": 2,
+         "outcome": "expand",
+         "t_lost": 24.35,
+         "lasted_under_measurement": 13.3,
+         "max_radius_change": 0.979,
+         "pulse_rms": 2.34e-08,
+         "pulse_max": 2.34e-08,
+         "decisions": 53,
+         "saturated": 53,
+         "a_max": 2.34e-08
+        }
+       ]
+      },
+      "uncapped_noisy_alive": "3 of 3",
+      "verdict": "lost: the cap alone loses the quiet twin"
+     }
+    },
+    "uncapped_runs_still_open_at_100_pulses_over_this_allowance": {
+     "31623": {
+      "pulse_rms_over_cap": [
+       120.0,
+       120.0
+      ],
+      "pulse_max_over_cap": [
+       730.0,
+       730.0
+      ]
+     },
+     "56234": {
+      "pulse_rms_over_cap": [
+       56.0,
+       73.0
+      ],
+      "pulse_max_over_cap": [
+       160.0,
+       250.0
+      ]
+     },
+     "100000": {
+      "pulse_rms_over_cap": [
+       95.0,
+       130.0
+      ],
+      "pulse_max_over_cap": [
+       280.0,
+       410.0
+      ]
+     },
+     "300000": {
+      "pulse_rms_over_cap": [
+       310.0,
+       350.0
+      ],
+      "pulse_max_over_cap": [
+       930.0,
+       1000.0
+      ]
+     },
+     "1000000": {
+      "pulse_rms_over_cap": [
+       1400.0,
+       1500.0
+      ],
+      "pulse_max_over_cap": [
+       3800.0,
+       4100.0
+      ]
+     },
+     "10000000": {
+      "pulse_rms_over_cap": [
+       95000.0,
+       95000.0
+      ],
+      "pulse_max_over_cap": [
+       270000.0,
+       290000.0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

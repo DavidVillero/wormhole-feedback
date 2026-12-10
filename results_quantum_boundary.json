@@ -1,0 +1,3069 @@
+{
+ "what": "Scenario B. Quantum measurement noise and back-action (k = 0.73) in the full solver at a ladder of starting throat radii b, T = 100 crossing times, default grid, each run against a noise-free twin. The fuel is the classical phantom field throughout: no fuel limit is applied in these runs.",
+ "definitions": "b = starting throat radius.  Lengths in Planck lengths l_P; times in light-crossing times of one\nstarting radius (the solver's unit).  ell = l_P/b.  R(t) = throat radius in units of b (R = 1 at the start).\nEach noisy run has a noise-free \"twin\": same tuning, length T, grid and pulse cap, no noise.\n  outcome        alive = the radius stayed inside 0.5..2 for the whole run (T = 100);  collapse = it fell below 0.5;\n                 expand = it rose above 2 (control_solver.evolve stops there).  t_lost = when.\n                 Noise and control both start at t = 11 (controller at d = 1 ignores the first 10), so a run lost\n                 at t_lost lasted t_lost - 11 under quantum measurement.\n  growth         R(T) - 1: change of the radius between start and end, as a fraction of the start.  Survivors only.\n  growth_twin    the same for the twin.  growth_vs_twin = R(T) - R_twin(T).\n  wobble         root-mean-square of the signed difference R(t) - R_twin(t) over 20 <= t <= T.  Survivors only.\n                 Quoted in l_P (divide by ell) and as a fraction of b.  It is a time RMS of one run; it includes\n                 any mean offset or slow growth relative to the twin.\n  wobble_sd      the same with the window's mean difference removed (centred standard deviation).\n  max_excursion  largest |R(t) - R_twin(t)| over the same window.\n  fast_jitter    standard deviation of the difference after subtracting its 5 b centred moving average.\n  drift_rate     least-squares slope of R(t) - R_twin(t) over 20 <= t <= T, per crossing time.\n  pulse_rms      root-mean-square pulse amplitude a over t >= 20;  saturated = number of decisions clipped at a_max.",
+ "tunings": {
+  "stiff (WH_WR=100)": {
+   "twin": {
+    "outcome": "alive",
+    "growth": 0.0122,
+    "pulse_rms": 6.22e-06
+   },
+   "by_radius_planck": {
+    "10": {
+     "summary": {
+      "runs": 5,
+      "alive_at_100": 0,
+      "collapsed": 1,
+      "expanded": 4,
+      "t_lost_range": [
+       13.14,
+       15.94
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 15.32,
+       "lasted_under_measurement": 4.32,
+       "max_radius_change": 0.983,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 17,
+       "saturated": 16,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 13.57,
+       "lasted_under_measurement": 2.57,
+       "max_radius_change": 0.977,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 10,
+       "saturated": 9,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 13.95,
+       "lasted_under_measurement": 2.95,
+       "max_radius_change": 0.967,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 11,
+       "saturated": 10,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "collapse",
+       "t_lost": 13.14,
+       "lasted_under_measurement": 2.14,
+       "max_radius_change": 0.447,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 8,
+       "saturated": 7,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 15.94,
+       "lasted_under_measurement": 4.94,
+       "max_radius_change": 0.986,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 19,
+       "saturated": 18,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "30": {
+     "summary": {
+      "runs": 5,
+      "alive_at_100": 0,
+      "collapsed": 1,
+      "expanded": 4,
+      "t_lost_range": [
+       13.69,
+       15.4
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 15.4,
+       "lasted_under_measurement": 4.4,
+       "max_radius_change": 0.963,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 17,
+       "saturated": 15,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 13.91,
+       "lasted_under_measurement": 2.91,
+       "max_radius_change": 0.991,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 11,
+       "saturated": 10,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 14.32,
+       "lasted_under_measurement": 3.32,
+       "max_radius_change": 0.99,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 13,
+       "saturated": 11,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "collapse",
+       "t_lost": 13.69,
+       "lasted_under_measurement": 2.69,
+       "max_radius_change": 0.446,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 10,
+       "saturated": 9,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 14.77,
+       "lasted_under_measurement": 3.77,
+       "max_radius_change": 0.98,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 15,
+       "saturated": 14,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "100": {
+     "summary": {
+      "runs": 5,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 5,
+      "t_lost_range": [
+       14.51,
+       14.81
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 14.77,
+       "lasted_under_measurement": 3.77,
+       "max_radius_change": 0.982,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 15,
+       "saturated": 12,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 14.51,
+       "lasted_under_measurement": 3.51,
+       "max_radius_change": 0.994,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 13,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 14.62,
+       "lasted_under_measurement": 3.62,
+       "max_radius_change": 0.99,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 13,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "expand",
+       "t_lost": 14.81,
+       "lasted_under_measurement": 3.81,
+       "max_radius_change": 0.991,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 15,
+       "saturated": 13,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 14.71,
+       "lasted_under_measurement": 3.71,
+       "max_radius_change": 0.999,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 13,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "300": {
+     "summary": {
+      "runs": 5,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 5,
+      "t_lost_range": [
+       14.39,
+       15.6
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 14.87,
+       "lasted_under_measurement": 3.87,
+       "max_radius_change": 0.991,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 15,
+       "saturated": 10,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 14.62,
+       "lasted_under_measurement": 3.62,
+       "max_radius_change": 0.988,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 13,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 14.39,
+       "lasted_under_measurement": 3.39,
+       "max_radius_change": 0.96,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 13,
+       "saturated": 10,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "expand",
+       "t_lost": 15.6,
+       "lasted_under_measurement": 4.6,
+       "max_radius_change": 0.965,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 18,
+       "saturated": 13,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 14.67,
+       "lasted_under_measurement": 3.67,
+       "max_radius_change": 0.988,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 13,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "500": {
+     "summary": {
+      "runs": 5,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 5,
+      "t_lost_range": [
+       14.62,
+       15.62
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 14.62,
+       "lasted_under_measurement": 3.62,
+       "max_radius_change": 0.991,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 11,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 14.77,
+       "lasted_under_measurement": 3.77,
+       "max_radius_change": 0.99,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 15,
+       "saturated": 13,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 14.81,
+       "lasted_under_measurement": 3.81,
+       "max_radius_change": 0.995,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 15,
+       "saturated": 11,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "expand",
+       "t_lost": 15.62,
+       "lasted_under_measurement": 4.62,
+       "max_radius_change": 0.987,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 18,
+       "saturated": 13,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 14.66,
+       "lasted_under_measurement": 3.66,
+       "max_radius_change": 0.994,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 13,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "1000": {
+     "summary": {
+      "runs": 5,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 5,
+      "t_lost_range": [
+       14.56,
+       15.65
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 15.65,
+       "lasted_under_measurement": 4.65,
+       "max_radius_change": 0.983,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 18,
+       "saturated": 12,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 14.56,
+       "lasted_under_measurement": 3.56,
+       "max_radius_change": 0.99,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 9,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 14.8,
+       "lasted_under_measurement": 3.8,
+       "max_radius_change": 0.975,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 15,
+       "saturated": 12,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "expand",
+       "t_lost": 14.6,
+       "lasted_under_measurement": 3.6,
+       "max_radius_change": 0.95,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 8,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 14.81,
+       "lasted_under_measurement": 3.81,
+       "max_radius_change": 0.994,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 15,
+       "saturated": 13,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "3000": {
+     "summary": {
+      "runs": 5,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 5,
+      "t_lost_range": [
+       14.84,
+       17.29
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 15.84,
+       "lasted_under_measurement": 4.84,
+       "max_radius_change": 0.985,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 19,
+       "saturated": 13,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 16.05,
+       "lasted_under_measurement": 5.05,
+       "max_radius_change": 0.978,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 20,
+       "saturated": 14,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 14.84,
+       "lasted_under_measurement": 3.84,
+       "max_radius_change": 0.975,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 15,
+       "saturated": 11,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "expand",
+       "t_lost": 17.29,
+       "lasted_under_measurement": 6.29,
+       "max_radius_change": 0.984,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 25,
+       "saturated": 16,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 16.02,
+       "lasted_under_measurement": 5.02,
+       "max_radius_change": 0.992,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 20,
+       "saturated": 13,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "10000": {
+     "summary": {
+      "runs": 10,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 10,
+      "t_lost_range": [
+       18.45,
+       21.91
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 20.01,
+       "lasted_under_measurement": 9.01,
+       "max_radius_change": 0.997,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 36,
+       "saturated": 19,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 18.45,
+       "lasted_under_measurement": 7.45,
+       "max_radius_change": 0.978,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 29,
+       "saturated": 17,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 19.39,
+       "lasted_under_measurement": 8.39,
+       "max_radius_change": 0.989,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 33,
+       "saturated": 20,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "expand",
+       "t_lost": 20.69,
+       "lasted_under_measurement": 9.69,
+       "max_radius_change": 0.985,
+       "pulse_rms": 0.02,
+       "pulse_max": 0.02,
+       "decisions": 38,
+       "saturated": 16,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 19.32,
+       "lasted_under_measurement": 8.32,
+       "max_radius_change": 0.992,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 33,
+       "saturated": 19,
+       "a_max": 0.02
+      },
+      {
+       "seed": 6,
+       "outcome": "expand",
+       "t_lost": 19.82,
+       "lasted_under_measurement": 8.82,
+       "max_radius_change": 0.994,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 35,
+       "saturated": 18,
+       "a_max": 0.02
+      },
+      {
+       "seed": 7,
+       "outcome": "expand",
+       "t_lost": 21.91,
+       "lasted_under_measurement": 10.9,
+       "max_radius_change": 0.999,
+       "pulse_rms": 0.02,
+       "pulse_max": 0.02,
+       "decisions": 43,
+       "saturated": 26,
+       "a_max": 0.02
+      },
+      {
+       "seed": 8,
+       "outcome": "expand",
+       "t_lost": 20.66,
+       "lasted_under_measurement": 9.66,
+       "max_radius_change": 0.999,
+       "pulse_rms": 0.02,
+       "pulse_max": 0.02,
+       "decisions": 38,
+       "saturated": 19,
+       "a_max": 0.02
+      },
+      {
+       "seed": 9,
+       "outcome": "expand",
+       "t_lost": 19.42,
+       "lasted_under_measurement": 8.42,
+       "max_radius_change": 0.987,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 33,
+       "saturated": 15,
+       "a_max": 0.02
+      },
+      {
+       "seed": 10,
+       "outcome": "expand",
+       "t_lost": 18.99,
+       "lasted_under_measurement": 7.99,
+       "max_radius_change": 0.987,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 31,
+       "saturated": 12,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "31623": {
+     "summary": {
+      "runs": 10,
+      "alive_at_100": 0,
+      "collapsed": 1,
+      "expanded": 9,
+      "t_lost_range": [
+       27.04,
+       36.25
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 30.26,
+       "lasted_under_measurement": 19.3,
+       "max_radius_change": 0.996,
+       "pulse_rms": 0.0149,
+       "pulse_max": 0.02,
+       "decisions": 77,
+       "saturated": 19,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "collapse",
+       "t_lost": 28.11,
+       "lasted_under_measurement": 17.1,
+       "max_radius_change": 0.497,
+       "pulse_rms": 0.0132,
+       "pulse_max": 0.02,
+       "decisions": 68,
+       "saturated": 10,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 28.2,
+       "lasted_under_measurement": 17.2,
+       "max_radius_change": 0.981,
+       "pulse_rms": 0.015,
+       "pulse_max": 0.02,
+       "decisions": 68,
+       "saturated": 15,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "expand",
+       "t_lost": 36.25,
+       "lasted_under_measurement": 25.2,
+       "max_radius_change": 0.959,
+       "pulse_rms": 0.0101,
+       "pulse_max": 0.02,
+       "decisions": 100,
+       "saturated": 10,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 27.32,
+       "lasted_under_measurement": 16.3,
+       "max_radius_change": 0.995,
+       "pulse_rms": 0.0169,
+       "pulse_max": 0.02,
+       "decisions": 65,
+       "saturated": 18,
+       "a_max": 0.02
+      },
+      {
+       "seed": 6,
+       "outcome": "expand",
+       "t_lost": 32.25,
+       "lasted_under_measurement": 21.2,
+       "max_radius_change": 0.982,
+       "pulse_rms": 0.0136,
+       "pulse_max": 0.02,
+       "decisions": 84,
+       "saturated": 19,
+       "a_max": 0.02
+      },
+      {
+       "seed": 7,
+       "outcome": "expand",
+       "t_lost": 35.27,
+       "lasted_under_measurement": 24.3,
+       "max_radius_change": 0.989,
+       "pulse_rms": 0.0102,
+       "pulse_max": 0.02,
+       "decisions": 97,
+       "saturated": 12,
+       "a_max": 0.02
+      },
+      {
+       "seed": 8,
+       "outcome": "expand",
+       "t_lost": 28.94,
+       "lasted_under_measurement": 17.9,
+       "max_radius_change": 0.988,
+       "pulse_rms": 0.0176,
+       "pulse_max": 0.02,
+       "decisions": 71,
+       "saturated": 26,
+       "a_max": 0.02
+      },
+      {
+       "seed": 9,
+       "outcome": "expand",
+       "t_lost": 31.36,
+       "lasted_under_measurement": 20.4,
+       "max_radius_change": 0.999,
+       "pulse_rms": 0.0147,
+       "pulse_max": 0.02,
+       "decisions": 81,
+       "saturated": 22,
+       "a_max": 0.02
+      },
+      {
+       "seed": 10,
+       "outcome": "expand",
+       "t_lost": 27.04,
+       "lasted_under_measurement": 16.0,
+       "max_radius_change": 0.987,
+       "pulse_rms": 0.0181,
+       "pulse_max": 0.02,
+       "decisions": 64,
+       "saturated": 22,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "56234": {
+     "summary": {
+      "runs": 10,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 10,
+      "t_lost_range": [
+       53.57,
+       94.91
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 57.34,
+       "lasted_under_measurement": 46.3,
+       "max_radius_change": 0.989,
+       "pulse_rms": 0.00891,
+       "pulse_max": 0.02,
+       "decisions": 185,
+       "saturated": 25,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 53.57,
+       "lasted_under_measurement": 42.6,
+       "max_radius_change": 0.988,
+       "pulse_rms": 0.00764,
+       "pulse_max": 0.02,
+       "decisions": 170,
+       "saturated": 15,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 78.05,
+       "lasted_under_measurement": 67.0,
+       "max_radius_change": 0.983,
+       "pulse_rms": 0.00435,
+       "pulse_max": 0.02,
+       "decisions": 268,
+       "saturated": 7,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "expand",
+       "t_lost": 94.91,
+       "lasted_under_measurement": 83.9,
+       "max_radius_change": 0.995,
+       "pulse_rms": 0.00468,
+       "pulse_max": 0.02,
+       "decisions": 335,
+       "saturated": 10,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 55.82,
+       "lasted_under_measurement": 44.8,
+       "max_radius_change": 0.993,
+       "pulse_rms": 0.0081,
+       "pulse_max": 0.02,
+       "decisions": 179,
+       "saturated": 17,
+       "a_max": 0.02
+      },
+      {
+       "seed": 6,
+       "outcome": "expand",
+       "t_lost": 74.92,
+       "lasted_under_measurement": 63.9,
+       "max_radius_change": 0.994,
+       "pulse_rms": 0.00618,
+       "pulse_max": 0.02,
+       "decisions": 255,
+       "saturated": 17,
+       "a_max": 0.02
+      },
+      {
+       "seed": 7,
+       "outcome": "expand",
+       "t_lost": 86.3,
+       "lasted_under_measurement": 75.3,
+       "max_radius_change": 0.977,
+       "pulse_rms": 0.00399,
+       "pulse_max": 0.02,
+       "decisions": 301,
+       "saturated": 6,
+       "a_max": 0.02
+      },
+      {
+       "seed": 8,
+       "outcome": "expand",
+       "t_lost": 73.02,
+       "lasted_under_measurement": 62.0,
+       "max_radius_change": 0.99,
+       "pulse_rms": 0.00442,
+       "pulse_max": 0.02,
+       "decisions": 248,
+       "saturated": 4,
+       "a_max": 0.02
+      },
+      {
+       "seed": 9,
+       "outcome": "expand",
+       "t_lost": 94.34,
+       "lasted_under_measurement": 83.3,
+       "max_radius_change": 0.976,
+       "pulse_rms": 0.004,
+       "pulse_max": 0.02,
+       "decisions": 333,
+       "saturated": 5,
+       "a_max": 0.02
+      },
+      {
+       "seed": 10,
+       "outcome": "expand",
+       "t_lost": 85.42,
+       "lasted_under_measurement": 74.4,
+       "max_radius_change": 0.989,
+       "pulse_rms": 0.00456,
+       "pulse_max": 0.02,
+       "decisions": 297,
+       "saturated": 8,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "100000": {
+     "summary": {
+      "runs": 10,
+      "alive_at_100": 10,
+      "collapsed": 0,
+      "expanded": 0,
+      "growth_median": 0.0876,
+      "growth_range": [
+       0.0391,
+       0.14
+      ],
+      "wobble_planck_median": 4000.0,
+      "wobble_planck_range": [
+       2180.0,
+       4890.0
+      ],
+      "wobble_frac_median": 0.0401,
+      "wobble_frac_range": [
+       0.0218,
+       0.0489
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0809,
+       "pulse_rms": 0.00122,
+       "pulse_max": 0.00327,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0809,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.0687,
+       "wobble_frac": 0.0218,
+       "wobble_planck": 2180.0,
+       "wobble_sd_planck": 1900.0,
+       "max_excursion_planck": 6870.0,
+       "fast_jitter_planck": 165.0,
+       "drift_rate_frac_per_b": 0.000723
+      },
+      {
+       "seed": 2,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0887,
+       "pulse_rms": 0.00118,
+       "pulse_max": 0.00337,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0848,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.0726,
+       "wobble_frac": 0.0412,
+       "wobble_planck": 4120.0,
+       "wobble_sd_planck": 3520.0,
+       "max_excursion_planck": 7780.0,
+       "fast_jitter_planck": 124.0,
+       "drift_rate_frac_per_b": 0.00141
+      },
+      {
+       "seed": 3,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0903,
+       "pulse_rms": 0.00102,
+       "pulse_max": 0.003,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0903,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.078,
+       "wobble_frac": 0.0336,
+       "wobble_planck": 3360.0,
+       "wobble_sd_planck": 2550.0,
+       "max_excursion_planck": 7800.0,
+       "fast_jitter_planck": 118.0,
+       "drift_rate_frac_per_b": 0.00106
+      },
+      {
+       "seed": 4,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0585,
+       "pulse_rms": 0.00102,
+       "pulse_max": 0.00299,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0585,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.0463,
+       "wobble_frac": 0.0225,
+       "wobble_planck": 2250.0,
+       "wobble_sd_planck": 1570.0,
+       "max_excursion_planck": 4630.0,
+       "fast_jitter_planck": 95.7,
+       "drift_rate_frac_per_b": 0.000664
+      },
+      {
+       "seed": 5,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0671,
+       "pulse_rms": 0.0014,
+       "pulse_max": 0.00458,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0391,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.0268,
+       "wobble_frac": 0.024,
+       "wobble_planck": 2400.0,
+       "wobble_sd_planck": 2400.0,
+       "max_excursion_planck": 5560.0,
+       "fast_jitter_planck": 163.0,
+       "drift_rate_frac_per_b": 0.000864
+      },
+      {
+       "seed": 6,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.108,
+       "pulse_rms": 0.00114,
+       "pulse_max": 0.00301,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.108,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.0955,
+       "wobble_frac": 0.0427,
+       "wobble_planck": 4270.0,
+       "wobble_sd_planck": 3030.0,
+       "max_excursion_planck": 9550.0,
+       "fast_jitter_planck": 129.0,
+       "drift_rate_frac_per_b": 0.00127
+      },
+      {
+       "seed": 7,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0976,
+       "pulse_rms": 0.00105,
+       "pulse_max": 0.00259,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0972,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.0849,
+       "wobble_frac": 0.0416,
+       "wobble_planck": 4160.0,
+       "wobble_sd_planck": 3200.0,
+       "max_excursion_planck": 8580.0,
+       "fast_jitter_planck": 104.0,
+       "drift_rate_frac_per_b": 0.0013
+      },
+      {
+       "seed": 8,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.108,
+       "pulse_rms": 0.00123,
+       "pulse_max": 0.00417,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0554,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.0431,
+       "wobble_frac": 0.0463,
+       "wobble_planck": 4630.0,
+       "wobble_sd_planck": 3580.0,
+       "max_excursion_planck": 9700.0,
+       "fast_jitter_planck": 119.0,
+       "drift_rate_frac_per_b": 0.00147
+      },
+      {
+       "seed": 9,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.141,
+       "pulse_rms": 0.00103,
+       "pulse_max": 0.00314,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.14,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.128,
+       "wobble_frac": 0.0489,
+       "wobble_planck": 4890.0,
+       "wobble_sd_planck": 3660.0,
+       "max_excursion_planck": 12800.0,
+       "fast_jitter_planck": 113.0,
+       "drift_rate_frac_per_b": 0.00146
+      },
+      {
+       "seed": 10,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.103,
+       "pulse_rms": 0.0011,
+       "pulse_max": 0.00316,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.102,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.0902,
+       "wobble_frac": 0.0389,
+       "wobble_planck": 3890.0,
+       "wobble_sd_planck": 3160.0,
+       "max_excursion_planck": 9070.0,
+       "fast_jitter_planck": 130.0,
+       "drift_rate_frac_per_b": 0.0013
+      }
+     ]
+    },
+    "300000": {
+     "summary": {
+      "runs": 5,
+      "alive_at_100": 5,
+      "collapsed": 0,
+      "expanded": 0,
+      "growth_median": 0.0189,
+      "growth_range": [
+       0.0148,
+       0.0198
+      ],
+      "wobble_planck_median": 756.0,
+      "wobble_planck_range": [
+       714.0,
+       1140.0
+      ],
+      "wobble_frac_median": 0.00252,
+      "wobble_frac_range": [
+       0.00238,
+       0.00381
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0189,
+       "pulse_rms": 0.00039,
+       "pulse_max": 0.00111,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0189,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.00664,
+       "wobble_frac": 0.00238,
+       "wobble_planck": 714.0,
+       "wobble_sd_planck": 611.0,
+       "max_excursion_planck": 1990.0,
+       "fast_jitter_planck": 64.7,
+       "drift_rate_frac_per_b": 8.01e-05
+      },
+      {
+       "seed": 2,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0199,
+       "pulse_rms": 0.000366,
+       "pulse_max": 0.00108,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0198,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.00753,
+       "wobble_frac": 0.00381,
+       "wobble_planck": 1140.0,
+       "wobble_sd_planck": 974.0,
+       "max_excursion_planck": 2320.0,
+       "fast_jitter_planck": 52.5,
+       "drift_rate_frac_per_b": 0.000133
+      },
+      {
+       "seed": 3,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0195,
+       "pulse_rms": 0.00033,
+       "pulse_max": 0.00101,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0193,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.00706,
+       "wobble_frac": 0.00325,
+       "wobble_planck": 975.0,
+       "wobble_sd_planck": 758.0,
+       "max_excursion_planck": 2200.0,
+       "fast_jitter_planck": 50.5,
+       "drift_rate_frac_per_b": 0.000106
+      },
+      {
+       "seed": 4,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0177,
+       "pulse_rms": 0.000328,
+       "pulse_max": 0.00101,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0177,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.00541,
+       "wobble_frac": 0.00248,
+       "wobble_planck": 743.0,
+       "wobble_sd_planck": 504.0,
+       "max_excursion_planck": 1620.0,
+       "fast_jitter_planck": 45.5,
+       "drift_rate_frac_per_b": 7.08e-05
+      },
+      {
+       "seed": 5,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0171,
+       "pulse_rms": 0.000447,
+       "pulse_max": 0.00144,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0148,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.0026,
+       "wobble_frac": 0.00252,
+       "wobble_planck": 756.0,
+       "wobble_sd_planck": 754.0,
+       "max_excursion_planck": 1670.0,
+       "fast_jitter_planck": 64.6,
+       "drift_rate_frac_per_b": 9.13e-05
+      }
+     ]
+    },
+    "1000000": {
+     "summary": {
+      "runs": 5,
+      "alive_at_100": 5,
+      "collapsed": 0,
+      "expanded": 0,
+      "growth_median": 0.0128,
+      "growth_range": [
+       0.0125,
+       0.0129
+      ],
+      "wobble_planck_median": 244.0,
+      "wobble_planck_range": [
+       213.0,
+       331.0
+      ],
+      "wobble_frac_median": 0.000244,
+      "wobble_frac_range": [
+       0.000213,
+       0.000331
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0128,
+       "pulse_rms": 0.000117,
+       "pulse_max": 0.000498,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0128,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.000605,
+       "wobble_frac": 0.000213,
+       "wobble_planck": 213.0,
+       "wobble_sd_planck": 193.0,
+       "max_excursion_planck": 634.0,
+       "fast_jitter_planck": 39.9,
+       "drift_rate_frac_per_b": 7.48e-06
+      },
+      {
+       "seed": 2,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0129,
+       "pulse_rms": 0.000109,
+       "pulse_max": 0.00049,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0129,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.00064,
+       "wobble_frac": 0.000331,
+       "wobble_planck": 331.0,
+       "wobble_sd_planck": 300.0,
+       "max_excursion_planck": 710.0,
+       "fast_jitter_planck": 39.0,
+       "drift_rate_frac_per_b": 1.21e-05
+      },
+      {
+       "seed": 3,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0129,
+       "pulse_rms": 9.93e-05,
+       "pulse_max": 0.000437,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0128,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.000573,
+       "wobble_frac": 0.00027,
+       "wobble_planck": 270.0,
+       "wobble_sd_planck": 221.0,
+       "max_excursion_planck": 662.0,
+       "fast_jitter_planck": 37.2,
+       "drift_rate_frac_per_b": 8.99e-06
+      },
+      {
+       "seed": 4,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0128,
+       "pulse_rms": 9.83e-05,
+       "pulse_max": 0.00048,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0128,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.000568,
+       "wobble_frac": 0.000244,
+       "wobble_planck": 244.0,
+       "wobble_sd_planck": 158.0,
+       "max_excursion_planck": 568.0,
+       "fast_jitter_planck": 32.6,
+       "drift_rate_frac_per_b": 6.46e-06
+      },
+      {
+       "seed": 5,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0125,
+       "pulse_rms": 0.000134,
+       "pulse_max": 0.000459,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0125,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 0.00023,
+       "wobble_frac": 0.000229,
+       "wobble_planck": 229.0,
+       "wobble_sd_planck": 229.0,
+       "max_excursion_planck": 530.0,
+       "fast_jitter_planck": 41.6,
+       "drift_rate_frac_per_b": 8.12e-06
+      }
+     ]
+    },
+    "10000000": {
+     "summary": {
+      "runs": 5,
+      "alive_at_100": 5,
+      "collapsed": 0,
+      "expanded": 0,
+      "growth_median": 0.0122,
+      "growth_range": [
+       0.0122,
+       0.0123
+      ],
+      "wobble_planck_median": 64.0,
+      "wobble_planck_range": [
+       50.5,
+       74.0
+      ],
+      "wobble_frac_median": 6.4e-06,
+      "wobble_frac_range": [
+       5.05e-06,
+       7.4e-06
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0123,
+       "pulse_rms": 1.32e-05,
+       "pulse_max": 0.000485,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0123,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 8.03e-06,
+       "wobble_frac": 5.4e-06,
+       "wobble_planck": 54.0,
+       "wobble_sd_planck": 51.0,
+       "max_excursion_planck": 161.0,
+       "fast_jitter_planck": 35.8,
+       "drift_rate_frac_per_b": 1.13e-07
+      },
+      {
+       "seed": 2,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0122,
+       "pulse_rms": 1.26e-05,
+       "pulse_max": 0.000482,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0122,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 1.87e-06,
+       "wobble_frac": 7.4e-06,
+       "wobble_planck": 74.0,
+       "wobble_sd_planck": 61.8,
+       "max_excursion_planck": 223.0,
+       "fast_jitter_planck": 38.4,
+       "drift_rate_frac_per_b": 1.61e-07
+      },
+      {
+       "seed": 3,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0122,
+       "pulse_rms": 1.17e-05,
+       "pulse_max": 0.000479,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0122,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": -1.55e-07,
+       "wobble_frac": 5.05e-06,
+       "wobble_planck": 50.5,
+       "wobble_sd_planck": 47.7,
+       "max_excursion_planck": 178.0,
+       "fast_jitter_planck": 35.3,
+       "drift_rate_frac_per_b": 3.55e-08
+      },
+      {
+       "seed": 4,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0123,
+       "pulse_rms": 1.16e-05,
+       "pulse_max": 0.000483,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0123,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 1.58e-05,
+       "wobble_frac": 6.73e-06,
+       "wobble_planck": 67.3,
+       "wobble_sd_planck": 50.0,
+       "max_excursion_planck": 181.0,
+       "fast_jitter_planck": 31.5,
+       "drift_rate_frac_per_b": 7.54e-08
+      },
+      {
+       "seed": 5,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0122,
+       "pulse_rms": 1.48e-05,
+       "pulse_max": 0.000481,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0122,
+       "growth_twin": 0.0122,
+       "growth_vs_twin": 1.23e-06,
+       "wobble_frac": 6.4e-06,
+       "wobble_planck": 64.0,
+       "wobble_sd_planck": 53.0,
+       "max_excursion_planck": 185.0,
+       "fast_jitter_planck": 38.3,
+       "drift_rate_frac_per_b": 6.02e-08
+      }
+     ]
+    }
+   },
+   "largest_radius_with_no_survivor": 56234,
+   "smallest_radius_with_all_surviving": 100000,
+   "longer_runs": {
+    "note": "same set-up run for 300 crossing times against a 300-long twin (a different grid from the 100-long runs, so compare each run with its own twin only)",
+    "twin": {
+     "outcome": "alive",
+     "t_lost": null,
+     "radius_change_at": {
+      "100": 0.0122,
+      "200": 0.0148,
+      "300": 0.00512
+     }
+    },
+    "by_radius_planck": {
+     "100000": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 123.1,
+       "lasted_under_measurement": 112.0,
+       "max_radius_change": 0.982,
+       "pulse_rms": 0.0036,
+       "pulse_max": 0.02,
+       "decisions": 448,
+       "saturated": 9,
+       "a_max": 0.02,
+       "T": 300.0,
+       "radius_change_at": {
+        "100": 0.0809
+       }
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 135.3,
+       "lasted_under_measurement": 124.0,
+       "max_radius_change": 0.998,
+       "pulse_rms": 0.00423,
+       "pulse_max": 0.02,
+       "decisions": 497,
+       "saturated": 17,
+       "a_max": 0.02,
+       "T": 300.0,
+       "radius_change_at": {
+        "100": 0.0848
+       }
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 135.4,
+       "lasted_under_measurement": 124.0,
+       "max_radius_change": 0.98,
+       "pulse_rms": 0.00397,
+       "pulse_max": 0.02,
+       "decisions": 497,
+       "saturated": 13,
+       "a_max": 0.02,
+       "T": 300.0,
+       "radius_change_at": {
+        "100": 0.0902
+       }
+      }
+     ],
+     "300000": [
+      {
+       "seed": 1,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0319,
+       "pulse_rms": 0.000359,
+       "pulse_max": 0.00111,
+       "decisions": 1156,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.00425,
+       "growth_twin": 0.00512,
+       "growth_vs_twin": -0.000876,
+       "wobble_frac": 0.00862,
+       "wobble_planck": 2590.0,
+       "wobble_sd_planck": 1620.0,
+       "max_excursion_planck": 4580.0,
+       "fast_jitter_planck": 56.1,
+       "drift_rate_frac_per_b": 1.23e-05,
+       "T": 300.0,
+       "radius_change_at": {
+        "100": 0.0188,
+        "200": 0.0267,
+        "300": 0.00425
+       }
+      },
+      {
+       "seed": 2,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0301,
+       "pulse_rms": 0.000341,
+       "pulse_max": 0.00119,
+       "decisions": 1156,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0048,
+       "growth_twin": 0.00512,
+       "growth_vs_twin": -0.000321,
+       "wobble_frac": 0.0074,
+       "wobble_planck": 2220.0,
+       "wobble_sd_planck": 1380.0,
+       "max_excursion_planck": 4020.0,
+       "fast_jitter_planck": 54.2,
+       "drift_rate_frac_per_b": 3.96e-06,
+       "T": 300.0,
+       "radius_change_at": {
+        "100": 0.0197,
+        "200": 0.0222,
+        "300": 0.0048
+       }
+      }
+     ]
+    }
+   }
+  },
+  "default (WH_WR=1)": {
+   "twin": {
+    "outcome": "alive",
+    "growth": 0.0316,
+    "pulse_rms": 2.21e-05
+   },
+   "by_radius_planck": {
+    "10": {
+     "summary": {
+      "runs": 3,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 3,
+      "t_lost_range": [
+       13.57,
+       15.32
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 15.32,
+       "lasted_under_measurement": 4.32,
+       "max_radius_change": 0.982,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 17,
+       "saturated": 16,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 13.57,
+       "lasted_under_measurement": 2.57,
+       "max_radius_change": 0.976,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 10,
+       "saturated": 9,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 13.96,
+       "lasted_under_measurement": 2.96,
+       "max_radius_change": 1.0,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 11,
+       "saturated": 10,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "30": {
+     "summary": {
+      "runs": 3,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 3,
+      "t_lost_range": [
+       13.92,
+       15.57
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 15.57,
+       "lasted_under_measurement": 4.57,
+       "max_radius_change": 0.989,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 18,
+       "saturated": 17,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 13.92,
+       "lasted_under_measurement": 2.92,
+       "max_radius_change": 0.989,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 11,
+       "saturated": 10,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 14.61,
+       "lasted_under_measurement": 3.61,
+       "max_radius_change": 1.0,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 12,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "100": {
+     "summary": {
+      "runs": 3,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 3,
+      "t_lost_range": [
+       14.19,
+       15.77
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 15.77,
+       "lasted_under_measurement": 4.77,
+       "max_radius_change": 0.991,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 19,
+       "saturated": 15,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 14.19,
+       "lasted_under_measurement": 3.19,
+       "max_radius_change": 0.969,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 12,
+       "saturated": 11,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 14.62,
+       "lasted_under_measurement": 3.62,
+       "max_radius_change": 0.988,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 13,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "300": {
+     "summary": {
+      "runs": 3,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 3,
+      "t_lost_range": [
+       14.64,
+       16.1
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 15.81,
+       "lasted_under_measurement": 4.81,
+       "max_radius_change": 0.996,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 19,
+       "saturated": 14,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 14.64,
+       "lasted_under_measurement": 3.64,
+       "max_radius_change": 0.984,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 14,
+       "saturated": 10,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 16.1,
+       "lasted_under_measurement": 5.1,
+       "max_radius_change": 0.98,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 20,
+       "saturated": 13,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "500": {
+     "summary": {
+      "runs": 3,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 3,
+      "t_lost_range": [
+       15.01,
+       17.25
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 17.25,
+       "lasted_under_measurement": 6.25,
+       "max_radius_change": 0.985,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 24,
+       "saturated": 16,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 15.01,
+       "lasted_under_measurement": 4.01,
+       "max_radius_change": 0.995,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 16,
+       "saturated": 9,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 15.97,
+       "lasted_under_measurement": 4.97,
+       "max_radius_change": 0.994,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 19,
+       "saturated": 12,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "1000": {
+     "summary": {
+      "runs": 3,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 3,
+      "t_lost_range": [
+       15.82,
+       16.94
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 16.94,
+       "lasted_under_measurement": 5.94,
+       "max_radius_change": 0.989,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 23,
+       "saturated": 15,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 16.09,
+       "lasted_under_measurement": 5.09,
+       "max_radius_change": 0.99,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 20,
+       "saturated": 11,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 15.82,
+       "lasted_under_measurement": 4.82,
+       "max_radius_change": 0.991,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 19,
+       "saturated": 12,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "3000": {
+     "summary": {
+      "runs": 3,
+      "alive_at_100": 0,
+      "collapsed": 0,
+      "expanded": 3,
+      "t_lost_range": [
+       19.17,
+       21.25
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 21.25,
+       "lasted_under_measurement": 10.2,
+       "max_radius_change": 0.986,
+       "pulse_rms": 0.02,
+       "pulse_max": 0.02,
+       "decisions": 40,
+       "saturated": 20,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 20.12,
+       "lasted_under_measurement": 9.12,
+       "max_radius_change": 0.992,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 36,
+       "saturated": 23,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 19.17,
+       "lasted_under_measurement": 8.17,
+       "max_radius_change": 0.995,
+       "pulse_rms": null,
+       "pulse_max": 0.02,
+       "decisions": 32,
+       "saturated": 19,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "10000": {
+     "summary": {
+      "runs": 10,
+      "alive_at_100": 0,
+      "collapsed": 1,
+      "expanded": 9,
+      "t_lost_range": [
+       28.87,
+       37.55
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "expand",
+       "t_lost": 32.81,
+       "lasted_under_measurement": 21.8,
+       "max_radius_change": 0.993,
+       "pulse_rms": 0.013,
+       "pulse_max": 0.02,
+       "decisions": 87,
+       "saturated": 20,
+       "a_max": 0.02
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 33.06,
+       "lasted_under_measurement": 22.1,
+       "max_radius_change": 0.998,
+       "pulse_rms": 0.0142,
+       "pulse_max": 0.02,
+       "decisions": 88,
+       "saturated": 24,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 29.29,
+       "lasted_under_measurement": 18.3,
+       "max_radius_change": 0.99,
+       "pulse_rms": 0.0139,
+       "pulse_max": 0.02,
+       "decisions": 73,
+       "saturated": 15,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "collapse",
+       "t_lost": 35.37,
+       "lasted_under_measurement": 24.4,
+       "max_radius_change": 0.497,
+       "pulse_rms": 0.00968,
+       "pulse_max": 0.02,
+       "decisions": 97,
+       "saturated": 5,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 28.87,
+       "lasted_under_measurement": 17.9,
+       "max_radius_change": 0.993,
+       "pulse_rms": 0.0141,
+       "pulse_max": 0.02,
+       "decisions": 71,
+       "saturated": 14,
+       "a_max": 0.02
+      },
+      {
+       "seed": 6,
+       "outcome": "expand",
+       "t_lost": 33.66,
+       "lasted_under_measurement": 22.7,
+       "max_radius_change": 0.997,
+       "pulse_rms": 0.0145,
+       "pulse_max": 0.02,
+       "decisions": 90,
+       "saturated": 26,
+       "a_max": 0.02
+      },
+      {
+       "seed": 7,
+       "outcome": "expand",
+       "t_lost": 37.55,
+       "lasted_under_measurement": 26.5,
+       "max_radius_change": 0.984,
+       "pulse_rms": 0.0105,
+       "pulse_max": 0.02,
+       "decisions": 106,
+       "saturated": 16,
+       "a_max": 0.02
+      },
+      {
+       "seed": 8,
+       "outcome": "expand",
+       "t_lost": 30.4,
+       "lasted_under_measurement": 19.4,
+       "max_radius_change": 0.981,
+       "pulse_rms": 0.0129,
+       "pulse_max": 0.02,
+       "decisions": 77,
+       "saturated": 14,
+       "a_max": 0.02
+      },
+      {
+       "seed": 9,
+       "outcome": "expand",
+       "t_lost": 34.54,
+       "lasted_under_measurement": 23.5,
+       "max_radius_change": 0.992,
+       "pulse_rms": 0.0144,
+       "pulse_max": 0.02,
+       "decisions": 94,
+       "saturated": 27,
+       "a_max": 0.02
+      },
+      {
+       "seed": 10,
+       "outcome": "expand",
+       "t_lost": 32.21,
+       "lasted_under_measurement": 21.2,
+       "max_radius_change": 0.998,
+       "pulse_rms": 0.0137,
+       "pulse_max": 0.02,
+       "decisions": 84,
+       "saturated": 18,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "31623": {
+     "summary": {
+      "runs": 10,
+      "alive_at_100": 1,
+      "collapsed": 0,
+      "expanded": 9,
+      "t_lost_range": [
+       87.27,
+       99.4
+      ],
+      "growth_median": 0.963,
+      "growth_range": [
+       0.963,
+       0.963
+      ],
+      "wobble_planck_median": 5790.0,
+      "wobble_planck_range": [
+       5790.0,
+       5790.0
+      ],
+      "wobble_frac_median": 0.183,
+      "wobble_frac_range": [
+       0.183,
+       0.183
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.963,
+       "pulse_rms": 0.00288,
+       "pulse_max": 0.0171,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.963,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.932,
+       "wobble_frac": 0.183,
+       "wobble_planck": 5790.0,
+       "wobble_sd_planck": 4970.0,
+       "max_excursion_planck": 29500.0,
+       "fast_jitter_planck": 78.3,
+       "drift_rate_frac_per_b": 0.00513
+      },
+      {
+       "seed": 2,
+       "outcome": "expand",
+       "t_lost": 88.57,
+       "lasted_under_measurement": 77.6,
+       "max_radius_change": 0.998,
+       "pulse_rms": 0.00337,
+       "pulse_max": 0.0152,
+       "decisions": 310,
+       "saturated": 0,
+       "a_max": 0.02
+      },
+      {
+       "seed": 3,
+       "outcome": "expand",
+       "t_lost": 90.41,
+       "lasted_under_measurement": 79.4,
+       "max_radius_change": 0.998,
+       "pulse_rms": 0.00329,
+       "pulse_max": 0.0167,
+       "decisions": 317,
+       "saturated": 0,
+       "a_max": 0.02
+      },
+      {
+       "seed": 4,
+       "outcome": "expand",
+       "t_lost": 90.89,
+       "lasted_under_measurement": 79.9,
+       "max_radius_change": 0.992,
+       "pulse_rms": 0.00379,
+       "pulse_max": 0.02,
+       "decisions": 319,
+       "saturated": 1,
+       "a_max": 0.02
+      },
+      {
+       "seed": 5,
+       "outcome": "expand",
+       "t_lost": 99.4,
+       "lasted_under_measurement": 88.4,
+       "max_radius_change": 0.991,
+       "pulse_rms": 0.00292,
+       "pulse_max": 0.0165,
+       "decisions": 353,
+       "saturated": 0,
+       "a_max": 0.02
+      },
+      {
+       "seed": 6,
+       "outcome": "expand",
+       "t_lost": 87.27,
+       "lasted_under_measurement": 76.3,
+       "max_radius_change": 0.995,
+       "pulse_rms": 0.00352,
+       "pulse_max": 0.02,
+       "decisions": 305,
+       "saturated": 1,
+       "a_max": 0.02
+      },
+      {
+       "seed": 7,
+       "outcome": "expand",
+       "t_lost": 91.89,
+       "lasted_under_measurement": 80.9,
+       "max_radius_change": 0.994,
+       "pulse_rms": 0.00365,
+       "pulse_max": 0.0181,
+       "decisions": 323,
+       "saturated": 0,
+       "a_max": 0.02
+      },
+      {
+       "seed": 8,
+       "outcome": "expand",
+       "t_lost": 89.82,
+       "lasted_under_measurement": 78.8,
+       "max_radius_change": 0.998,
+       "pulse_rms": 0.00377,
+       "pulse_max": 0.02,
+       "decisions": 315,
+       "saturated": 1,
+       "a_max": 0.02
+      },
+      {
+       "seed": 9,
+       "outcome": "expand",
+       "t_lost": 87.82,
+       "lasted_under_measurement": 76.8,
+       "max_radius_change": 0.997,
+       "pulse_rms": 0.00376,
+       "pulse_max": 0.0176,
+       "decisions": 307,
+       "saturated": 0,
+       "a_max": 0.02
+      },
+      {
+       "seed": 10,
+       "outcome": "expand",
+       "t_lost": 93.06,
+       "lasted_under_measurement": 82.1,
+       "max_radius_change": 0.999,
+       "pulse_rms": 0.00377,
+       "pulse_max": 0.02,
+       "decisions": 328,
+       "saturated": 5,
+       "a_max": 0.02
+      }
+     ]
+    },
+    "56234": {
+     "summary": {
+      "runs": 10,
+      "alive_at_100": 10,
+      "collapsed": 0,
+      "expanded": 0,
+      "growth_median": 0.145,
+      "growth_range": [
+       0.096,
+       0.191
+      ],
+      "wobble_planck_median": 2180.0,
+      "wobble_planck_range": [
+       1380.0,
+       2740.0
+      ],
+      "wobble_frac_median": 0.0387,
+      "wobble_frac_range": [
+       0.0246,
+       0.0487
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.104,
+       "pulse_rms": 0.000484,
+       "pulse_max": 0.00138,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.104,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0728,
+       "wobble_frac": 0.0246,
+       "wobble_planck": 1380.0,
+       "wobble_sd_planck": 1030.0,
+       "max_excursion_planck": 4090.0,
+       "fast_jitter_planck": 33.9,
+       "drift_rate_frac_per_b": 0.000741
+      },
+      {
+       "seed": 2,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.178,
+       "pulse_rms": 0.000505,
+       "pulse_max": 0.00163,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.178,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.146,
+       "wobble_frac": 0.0483,
+       "wobble_planck": 2720.0,
+       "wobble_sd_planck": 2130.0,
+       "max_excursion_planck": 8230.0,
+       "fast_jitter_planck": 31.5,
+       "drift_rate_frac_per_b": 0.00148
+      },
+      {
+       "seed": 3,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.125,
+       "pulse_rms": 0.000437,
+       "pulse_max": 0.00134,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.125,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0932,
+       "wobble_frac": 0.035,
+       "wobble_planck": 1970.0,
+       "wobble_sd_planck": 1450.0,
+       "max_excursion_planck": 5240.0,
+       "fast_jitter_planck": 35.5,
+       "drift_rate_frac_per_b": 0.00106
+      },
+      {
+       "seed": 4,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.12,
+       "pulse_rms": 0.000413,
+       "pulse_max": 0.00121,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.12,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0884,
+       "wobble_frac": 0.0325,
+       "wobble_planck": 1830.0,
+       "wobble_sd_planck": 1320.0,
+       "max_excursion_planck": 4970.0,
+       "fast_jitter_planck": 23.6,
+       "drift_rate_frac_per_b": 0.000965
+      },
+      {
+       "seed": 5,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.096,
+       "pulse_rms": 0.000541,
+       "pulse_max": 0.00185,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.096,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0644,
+       "wobble_frac": 0.0246,
+       "wobble_planck": 1390.0,
+       "wobble_sd_planck": 1130.0,
+       "max_excursion_planck": 3620.0,
+       "fast_jitter_planck": 35.7,
+       "drift_rate_frac_per_b": 0.000806
+      },
+      {
+       "seed": 6,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.169,
+       "pulse_rms": 0.000493,
+       "pulse_max": 0.00155,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.169,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.138,
+       "wobble_frac": 0.0449,
+       "wobble_planck": 2520.0,
+       "wobble_sd_planck": 1890.0,
+       "max_excursion_planck": 7740.0,
+       "fast_jitter_planck": 30.2,
+       "drift_rate_frac_per_b": 0.00132
+      },
+      {
+       "seed": 7,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.147,
+       "pulse_rms": 0.000459,
+       "pulse_max": 0.00181,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.147,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.116,
+       "wobble_frac": 0.0394,
+       "wobble_planck": 2210.0,
+       "wobble_sd_planck": 1700.0,
+       "max_excursion_planck": 6510.0,
+       "fast_jitter_planck": 29.2,
+       "drift_rate_frac_per_b": 0.00118
+      },
+      {
+       "seed": 8,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.177,
+       "pulse_rms": 0.000497,
+       "pulse_max": 0.00133,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.177,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.145,
+       "wobble_frac": 0.0463,
+       "wobble_planck": 2600.0,
+       "wobble_sd_planck": 2050.0,
+       "max_excursion_planck": 8160.0,
+       "fast_jitter_planck": 31.5,
+       "drift_rate_frac_per_b": 0.00142
+      },
+      {
+       "seed": 9,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.191,
+       "pulse_rms": 0.000507,
+       "pulse_max": 0.00172,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.191,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.16,
+       "wobble_frac": 0.0487,
+       "wobble_planck": 2740.0,
+       "wobble_sd_planck": 2090.0,
+       "max_excursion_planck": 8980.0,
+       "fast_jitter_planck": 33.6,
+       "drift_rate_frac_per_b": 0.00143
+      },
+      {
+       "seed": 10,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.144,
+       "pulse_rms": 0.000477,
+       "pulse_max": 0.00121,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.144,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.112,
+       "wobble_frac": 0.0381,
+       "wobble_planck": 2140.0,
+       "wobble_sd_planck": 1640.0,
+       "max_excursion_planck": 6330.0,
+       "fast_jitter_planck": 34.5,
+       "drift_rate_frac_per_b": 0.00115
+      }
+     ]
+    },
+    "100000": {
+     "summary": {
+      "runs": 10,
+      "alive_at_100": 10,
+      "collapsed": 0,
+      "expanded": 0,
+      "growth_median": 0.0534,
+      "growth_range": [
+       0.0464,
+       0.0597
+      ],
+      "wobble_planck_median": 926.0,
+      "wobble_planck_range": [
+       674.0,
+       1100.0
+      ],
+      "wobble_frac_median": 0.00926,
+      "wobble_frac_range": [
+       0.00674,
+       0.011
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0504,
+       "pulse_rms": 0.000264,
+       "pulse_max": 0.000772,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0504,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0188,
+       "wobble_frac": 0.00696,
+       "wobble_planck": 696.0,
+       "wobble_sd_planck": 499.0,
+       "max_excursion_planck": 1880.0,
+       "fast_jitter_planck": 28.8,
+       "drift_rate_frac_per_b": 0.000206
+      },
+      {
+       "seed": 2,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0558,
+       "pulse_rms": 0.000251,
+       "pulse_max": 0.00069,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0558,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0242,
+       "wobble_frac": 0.0106,
+       "wobble_planck": 1060.0,
+       "wobble_sd_planck": 788.0,
+       "max_excursion_planck": 2420.0,
+       "fast_jitter_planck": 28.9,
+       "drift_rate_frac_per_b": 0.000325
+      },
+      {
+       "seed": 3,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0517,
+       "pulse_rms": 0.000233,
+       "pulse_max": 0.000721,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0517,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0201,
+       "wobble_frac": 0.0087,
+       "wobble_planck": 870.0,
+       "wobble_sd_planck": 614.0,
+       "max_excursion_planck": 2010.0,
+       "fast_jitter_planck": 31.1,
+       "drift_rate_frac_per_b": 0.000259
+      },
+      {
+       "seed": 4,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0517,
+       "pulse_rms": 0.000223,
+       "pulse_max": 0.000665,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0517,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0201,
+       "wobble_frac": 0.00834,
+       "wobble_planck": 834.0,
+       "wobble_sd_planck": 580.0,
+       "max_excursion_planck": 2010.0,
+       "fast_jitter_planck": 21.7,
+       "drift_rate_frac_per_b": 0.000244
+      },
+      {
+       "seed": 5,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0464,
+       "pulse_rms": 0.000299,
+       "pulse_max": 0.000967,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0464,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0148,
+       "wobble_frac": 0.00674,
+       "wobble_planck": 674.0,
+       "wobble_sd_planck": 544.0,
+       "max_excursion_planck": 1510.0,
+       "fast_jitter_planck": 30.8,
+       "drift_rate_frac_per_b": 0.000221
+      },
+      {
+       "seed": 6,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0562,
+       "pulse_rms": 0.000243,
+       "pulse_max": 0.000666,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0562,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0246,
+       "wobble_frac": 0.0103,
+       "wobble_planck": 1030.0,
+       "wobble_sd_planck": 719.0,
+       "max_excursion_planck": 2460.0,
+       "fast_jitter_planck": 25.6,
+       "drift_rate_frac_per_b": 0.000299
+      },
+      {
+       "seed": 7,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0528,
+       "pulse_rms": 0.000237,
+       "pulse_max": 0.000783,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0528,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0213,
+       "wobble_frac": 0.00922,
+       "wobble_planck": 922.0,
+       "wobble_sd_planck": 668.0,
+       "max_excursion_planck": 2130.0,
+       "fast_jitter_planck": 27.4,
+       "drift_rate_frac_per_b": 0.000273
+      },
+      {
+       "seed": 8,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0573,
+       "pulse_rms": 0.000246,
+       "pulse_max": 0.000673,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0573,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0258,
+       "wobble_frac": 0.0108,
+       "wobble_planck": 1080.0,
+       "wobble_sd_planck": 809.0,
+       "max_excursion_planck": 2580.0,
+       "fast_jitter_planck": 29.5,
+       "drift_rate_frac_per_b": 0.000334
+      },
+      {
+       "seed": 9,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0597,
+       "pulse_rms": 0.000231,
+       "pulse_max": 0.000724,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0597,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0281,
+       "wobble_frac": 0.011,
+       "wobble_planck": 1100.0,
+       "wobble_sd_planck": 778.0,
+       "max_excursion_planck": 2810.0,
+       "fast_jitter_planck": 31.2,
+       "drift_rate_frac_per_b": 0.00032
+      },
+      {
+       "seed": 10,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0542,
+       "pulse_rms": 0.000248,
+       "pulse_max": 0.000677,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0541,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0225,
+       "wobble_frac": 0.0093,
+       "wobble_planck": 930.0,
+       "wobble_sd_planck": 666.0,
+       "max_excursion_planck": 2280.0,
+       "fast_jitter_planck": 30.3,
+       "drift_rate_frac_per_b": 0.000276
+      }
+     ]
+    },
+    "300000": {
+     "summary": {
+      "runs": 3,
+      "alive_at_100": 3,
+      "collapsed": 0,
+      "expanded": 0,
+      "growth_median": 0.0337,
+      "growth_range": [
+       0.0336,
+       0.0339
+      ],
+      "wobble_planck_median": 282.0,
+      "wobble_planck_range": [
+       233.0,
+       329.0
+      ],
+      "wobble_frac_median": 0.000939,
+      "wobble_frac_range": [
+       0.000778,
+       0.0011
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0337,
+       "pulse_rms": 8.98e-05,
+       "pulse_max": 0.000264,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0337,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.00211,
+       "wobble_frac": 0.000778,
+       "wobble_planck": 233.0,
+       "wobble_sd_planck": 164.0,
+       "max_excursion_planck": 632.0,
+       "fast_jitter_planck": 26.6,
+       "drift_rate_frac_per_b": 2.18e-05
+      },
+      {
+       "seed": 2,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0339,
+       "pulse_rms": 8.55e-05,
+       "pulse_max": 0.000243,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0339,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.0023,
+       "wobble_frac": 0.0011,
+       "wobble_planck": 329.0,
+       "wobble_sd_planck": 245.0,
+       "max_excursion_planck": 690.0,
+       "fast_jitter_planck": 28.2,
+       "drift_rate_frac_per_b": 3.32e-05
+      },
+      {
+       "seed": 3,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0336,
+       "pulse_rms": 8e-05,
+       "pulse_max": 0.000255,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0336,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.00203,
+       "wobble_frac": 0.000939,
+       "wobble_planck": 282.0,
+       "wobble_sd_planck": 198.0,
+       "max_excursion_planck": 632.0,
+       "fast_jitter_planck": 29.5,
+       "drift_rate_frac_per_b": 2.71e-05
+      }
+     ]
+    },
+    "1000000": {
+     "summary": {
+      "runs": 3,
+      "alive_at_100": 3,
+      "collapsed": 0,
+      "expanded": 0,
+      "growth_median": 0.0318,
+      "growth_range": [
+       0.0318,
+       0.0318
+      ],
+      "wobble_planck_median": 101.0,
+      "wobble_planck_range": [
+       88.9,
+       111.0
+      ],
+      "wobble_frac_median": 0.000101,
+      "wobble_frac_range": [
+       8.89e-05,
+       0.000111
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0318,
+       "pulse_rms": 3.42e-05,
+       "pulse_max": 8.89e-05,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0318,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.000237,
+       "wobble_frac": 8.89e-05,
+       "wobble_planck": 88.9,
+       "wobble_sd_planck": 66.9,
+       "max_excursion_planck": 241.0,
+       "fast_jitter_planck": 26.3,
+       "drift_rate_frac_per_b": 1.92e-06
+      },
+      {
+       "seed": 2,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0318,
+       "pulse_rms": 3.32e-05,
+       "pulse_max": 9.33e-05,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0318,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.000181,
+       "wobble_frac": 0.000111,
+       "wobble_planck": 111.0,
+       "wobble_sd_planck": 92.6,
+       "max_excursion_planck": 289.0,
+       "fast_jitter_planck": 28.3,
+       "drift_rate_frac_per_b": 3.03e-06
+      },
+      {
+       "seed": 3,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0318,
+       "pulse_rms": 3.2e-05,
+       "pulse_max": 9.53e-05,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0318,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 0.000175,
+       "wobble_frac": 0.000101,
+       "wobble_planck": 101.0,
+       "wobble_sd_planck": 76.8,
+       "max_excursion_planck": 222.0,
+       "fast_jitter_planck": 29.2,
+       "drift_rate_frac_per_b": 2.51e-06
+      }
+     ]
+    },
+    "10000000": {
+     "summary": {
+      "runs": 3,
+      "alive_at_100": 3,
+      "collapsed": 0,
+      "expanded": 0,
+      "growth_median": 0.0316,
+      "growth_range": [
+       0.0316,
+       0.0316
+      ],
+      "wobble_planck_median": 51.3,
+      "wobble_planck_range": [
+       51.2,
+       59.1
+      ],
+      "wobble_frac_median": 5.13e-06,
+      "wobble_frac_range": [
+       5.12e-06,
+       5.91e-06
+      ]
+     },
+     "runs": [
+      {
+       "seed": 1,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0316,
+       "pulse_rms": 2.23e-05,
+       "pulse_max": 6.68e-05,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0316,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 8.71e-06,
+       "wobble_frac": 5.12e-06,
+       "wobble_planck": 51.2,
+       "wobble_sd_planck": 48.1,
+       "max_excursion_planck": 145.0,
+       "fast_jitter_planck": 26.2,
+       "drift_rate_frac_per_b": 1.49e-08
+      },
+      {
+       "seed": 2,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0316,
+       "pulse_rms": 2.23e-05,
+       "pulse_max": 6.58e-05,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0316,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": -1.28e-06,
+       "wobble_frac": 5.91e-06,
+       "wobble_planck": 59.1,
+       "wobble_sd_planck": 59.1,
+       "max_excursion_planck": 157.0,
+       "fast_jitter_planck": 28.4,
+       "drift_rate_frac_per_b": 3.92e-08
+      },
+      {
+       "seed": 3,
+       "outcome": "alive",
+       "t_lost": null,
+       "lasted_under_measurement": null,
+       "max_radius_change": 0.0316,
+       "pulse_rms": 2.23e-05,
+       "pulse_max": 6.42e-05,
+       "decisions": 356,
+       "saturated": 0,
+       "a_max": 0.02,
+       "growth": 0.0316,
+       "growth_twin": 0.0316,
+       "growth_vs_twin": 9.11e-07,
+       "wobble_frac": 5.13e-06,
+       "wobble_planck": 51.3,
+       "wobble_sd_planck": 49.7,
+       "max_excursion_planck": 135.0,
+       "fast_jitter_planck": 29.1,
+       "drift_rate_frac_per_b": 3.55e-08
+      }
+     ]
+    }
+   },
+   "largest_radius_with_no_survivor": 10000,
+   "smallest_radius_with_all_surviving": 56234
+  }
+ }
+}
