@@ -13,7 +13,12 @@
   // a held throat breathes by a few parts in a thousand after a crossing, which makes it marginally trapped for
   // moments at a time; only report a horizon when light is converging much faster than that
   const TRAP_TOL = 2e-2;
-  let LIVE = null, cfg = { d: 1, controlOn: true, eps: 0, speed: 1, paused: false, mode: 'sym', travMass: 5e-3, detector: true, auto: true };
+  let LIVE = null, cfg = { d: 1, controlOn: true, eps: 0, speed: 1, paused: false, mode: 'sym', travMass: 5e-3, detector: true, auto: true, quantum: false, bP: 1000 };
+  // Quantum tab (Piece 3): the throat measured the quantum way.  bP = throat radius in Planck lengths sets the noise:
+  // each reading is off by sigY and each measurement kicks the throat's growing mode by sigV (Doherty & Jacobs
+  // continuous measurement, strength k).  Noise starts after the controller's first decision (clean start).
+  let Q = null;
+  const gauss = () => { let u = 0, v = 0; while (u === 0) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   let sim, ctl, every, cevery, st, kicks = [], lastWall = 0, lastPost = 0;
 
   function resetTransit() {
@@ -98,7 +103,13 @@
     sim = createSim({ dx: DX, L, outflow: true });
     sim.initial([], LIVE.trim);
     const D = LIVE.distances.find((q) => q.d === cfg.d);
-    ctl = createController(D, { tmOn: 10 });
+    Q = null;
+    if (cfg.quantum) {
+      const QL = LIVE.quantum, ell = 1 / cfg.bP, q0 = ell / Math.sqrt(QL.meff * QL.lam);
+      Q = { ell, sigY: q0 / Math.sqrt(8 * QL.k * QL.lam * QL.dt), sigV: q0 * QL.lam * Math.sqrt(2 * QL.k * QL.lam * QL.dt),
+            win: [], allow: Math.pow(QL.fuel.bmax_planck_f03 / cfg.bP, 2), worstPulse: 0, kick: QL.kick, step: Math.round(QL.kick_dx / DX) };
+      ctl = createController({ d: 1, ctrl: QL.ctrl }, { tmOn: 10 });
+    } else ctl = createController(D, { tmOn: 10 });
     every = Math.round(OUT / sim.dt); cevery = Math.round(CTRL / sim.dt);
     const jm = sim.jAt(X_MASS);
     st = { step: 0, t: 0, tau: 0, hist: { R0: [], PR0: [] }, newHist: [], newPulses: [], spent: 0, status: 'alive', end: null,
@@ -116,12 +127,18 @@
         if (u !== null) {
           sim.inject('phantom', u * (1 + cfg.eps), cfg.d, W_PULSE);   // the real response differs from the model by eps
           st.spent += Math.abs(u); st.newPulses.push({ t, kind: 'control', a: u });
+          if (Q) Q.worstPulse = Math.max(Q.worstPulse, LIVE.quantum.fuel.pulse_alpha_per_amp * Math.abs(u) / Q.allow);
         }
+      }
+      if (Q && cfg.controlOn && t > cfg.d + 10) {           // back-action: every measurement kicks the throat
+        const dv = gauss() * Q.sigV, U = sim.U, J0 = sim.J0, K = Q.kick, n = K[0].length;
+        for (let i = 0; i * Q.step < n && J0 + i < U[4].length; i++) for (let f = 0; f < 4; f++) U[4 + f][J0 + i] += dv * K[f][i * Q.step];
       }
     }
     if (st.step % every === 0) {
-      const th = sim.throat();
-      st.hist.R0.push(th.R); st.hist.PR0.push(th.Rt); st.newHist.push(th.R);
+      const th = sim.throat(), noisy = Q && st.t > 10.05;      // readings after the first decision carry quantum noise
+      st.hist.R0.push(noisy ? th.R + gauss() * Q.sigY : th.R); st.hist.PR0.push(th.Rt); st.newHist.push(th.R);
+      if (Q && st.t > cfg.d + 15) { Q.win.push(th.R - 1); if (Q.win.length > 400) Q.win.shift(); }
     }
     const before = sim.throat(), s0 = before.S;
     sim.rk4(); st.step++; st.t = st.step * sim.dt;
@@ -163,7 +180,9 @@
     }
     const msg = { type: 'frame', t: st.t, tau: st.tau, R0: th.R, lapse: Math.exp(th.S), H, M, mass: sim.mass(st.jm) - st.m0, spent: st.spent,
                   trap: hz.trap, anti: hz.anti, status: st.status, end: st.end, behind: st.behind, started: st.t >= cfg.d + 10, pace: st.pace || 1,
-                  hist: st.newHist, pulses: st.newPulses, x, R, Rbg, ell, eF, eG, dF, G };
+                  hist: st.newHist, pulses: st.newPulses, x, R, Rbg, ell, eF, eG, dF, G,
+                  quantum: Q ? { bP: cfg.bP, wobble: Q.win.length > 20 ? (() => { const n = Q.win.length, mu = Q.win.reduce((a, v) => a + v, 0) / n; return Math.sqrt(Q.win.reduce((a, v) => a + (v - mu) * (v - mu), 0) / n); })() : null,
+                                 fuelShort: 1 / Q.allow, pulseShort: Q.worstPulse } : null };
     st.newHist = []; st.newPulses = [];
     postMessage(msg, [x.buffer, R.buffer, Rbg.buffer, ell.buffer, eF.buffer, eG.buffer, dF.buffer, G.buffer]);
   }
@@ -212,9 +231,10 @@
       const restartCtl = m.cfg.controlOn === true && !cfg.controlOn;
       const newD = m.cfg.d !== undefined && m.cfg.d !== cfg.d;
       Object.assign(cfg, m.cfg);
-      if (newD) { cfg.mode = 'sym'; reset(); } else if (restartCtl && !st.transit) ctl.restart();
+      if (newD) { cfg.mode = 'sym'; cfg.quantum = false; reset(); } else if (restartCtl && !st.transit) ctl.restart();
     }
-    else if (m.type === 'reset') { cfg.mode = 'sym'; reset(); }
+    else if (m.type === 'reset') { cfg.mode = 'sym'; cfg.quantum = false; reset(); }
+    else if (m.type === 'quantum') { Object.assign(cfg, m.cfg, { mode: 'sym', d: 1, quantum: true }); reset(); }
     else if (m.type === 'transit') { Object.assign(cfg, m.cfg, { mode: 'transit', d: 1 }); reset(); }
     else if (m.type === 'probe') {
       if (st.transit && st.status === 'alive') {

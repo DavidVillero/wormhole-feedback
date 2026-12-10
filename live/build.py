@@ -15,6 +15,7 @@ def block(tag_open, body):
 i = s.index('const LIVE = ') + len('const LIVE = '); j = s.index('</script>', i)
 live = json.loads(s[i:j].strip().rstrip(';'))
 live['transit'] = json.loads(rd('viz_transit.json'))
+live['quantum'] = json.loads(rd('viz_quantum.json'))
 s = s[:i] + json.dumps(live, separators=(',', ':')) + ';' + s[j:]
 if 'id="solver-full-src"' not in s:
     k = s.index('<script type="text/plain" id="worker-src">')
